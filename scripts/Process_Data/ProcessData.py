@@ -78,6 +78,10 @@ def process_data():
     # Initialize a dictionary to store the first and last snowfall dates
     seasons_data = {}
 
+    # Load the ENSO type of each season, keyed by season label
+    with open(os.path.join(OUTPUTS_DIR, 'enso-seasons.json')) as file:
+        enso_seasons = json.load(file)
+
 
 
     # Group the data by year and find the first and last snowfall dates
@@ -331,6 +335,7 @@ def process_data():
 
         # Store the dates in the dictionary
         seasons_data[season_label] = {
+            'enso': enso_seasons.get(season_label, {'code': None, 'strength': None, 'phase': None}),
             'scandi_season_starts': {
                 # 'strict' : {
                 #     'aut': scandi_start_of_autumn_date,
