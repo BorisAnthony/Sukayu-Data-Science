@@ -1,0 +1,392 @@
+{
+  "1949-50": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "1950-51": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1951-52": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1952-53": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1953-54": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1954-55": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1955-56": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "1956-57": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1957-58": {
+    "code": "SE",
+    "strength": "Strong",
+    "phase": "El Niño"
+  },
+  "1958-59": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1959-60": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1960-61": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1961-62": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1962-63": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1963-64": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1964-65": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1965-66": {
+    "code": "SE",
+    "strength": "Strong",
+    "phase": "El Niño"
+  },
+  "1966-67": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1967-68": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1968-69": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1969-70": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1970-71": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1971-72": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1972-73": {
+    "code": "SE",
+    "strength": "Strong",
+    "phase": "El Niño"
+  },
+  "1973-74": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "1974-75": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1975-76": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "1976-77": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1977-78": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1978-79": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1979-80": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1980-81": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1981-82": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1982-83": {
+    "code": "VSE",
+    "strength": "Very Strong",
+    "phase": "El Niño"
+  },
+  "1983-84": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1984-85": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1985-86": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1986-87": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1987-88": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1988-89": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "1989-90": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1990-91": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1991-92": {
+    "code": "VSE",
+    "strength": "Very Strong",
+    "phase": "El Niño"
+  },
+  "1992-93": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "1993-94": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1994-95": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "1995-96": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "1996-97": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "1997-98": {
+    "code": "VSE",
+    "strength": "Very Strong",
+    "phase": "El Niño"
+  },
+  "1998-99": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "1999-00": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "2000-01": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2001-02": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "2002-03": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "2003-04": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "2004-05": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "2005-06": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2006-07": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "2007-08": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "2008-09": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2009-10": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "2010-11": {
+    "code": "SL",
+    "strength": "Strong",
+    "phase": "La Niña"
+  },
+  "2011-12": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2012-13": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "2013-14": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "2014-15": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "2015-16": {
+    "code": "VSE",
+    "strength": "Very Strong",
+    "phase": "El Niño"
+  },
+  "2016-17": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "2017-18": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "2018-19": {
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
+  },
+  "2019-20": {
+    "code": null,
+    "strength": null,
+    "phase": null
+  },
+  "2020-21": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "2021-22": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "2022-23": {
+    "code": "ML",
+    "strength": "Moderate",
+    "phase": "La Niña"
+  },
+  "2023-24": {
+    "code": "ME",
+    "strength": "Moderate",
+    "phase": "El Niño"
+  },
+  "2024-25": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2025-26": {
+    "code": "WL",
+    "strength": "Weak",
+    "phase": "La Niña"
+  },
+  "2026-27": {
+    "code": "SE",
+    "strength": "Strong",
+    "phase": "El Niño"
+  }
+}
