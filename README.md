@@ -90,12 +90,12 @@ uv run scripts/RunPipeline.py
 ```
 2. To generate all plots and videos:
 ```sh
-uv run scripts/Plot_Graph/PlotGraph-DB-expanded.py --full --no-temps --seasons-only --video 
+uv run scripts/Plot_Graph/PlotGraph.py --full --no-temps --seasons-only --video 
 ```
 
 To see all Plotting flags:
 ```sh
-uv run scripts/Plot_Graph/PlotGraph-DB-expanded.py --help
+uv run scripts/Plot_Graph/PlotGraph.py --help
 ```
 
 3. To fetch the El Niño / La Niña type of each season from [ggweather.com](https://ggweather.com/enso/roni.htm) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)):
