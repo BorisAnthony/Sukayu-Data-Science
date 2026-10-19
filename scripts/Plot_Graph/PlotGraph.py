@@ -44,6 +44,8 @@ TEMP_MIN = -15  # Minimum temperature shown (°C)
 TEMP_RANGE = TEMP_MAX - TEMP_MIN
 # Display constants
 PIXEL_DEPTH = 3 # 1/2/3 for different display resolutions
+# ENSO label colors, same red & blue as the temperature labels
+ENSO_COLORS = {'El Niño': '#E74C3C', 'La Niña': '#2778BE'}
 # SEASON_BLOCK_HEIGHT = 180  # Increased height for season blocks to accommodate temperature chart
 
 
@@ -96,6 +98,11 @@ def parse_arguments():
 # FUNCTIONS
 def pxd(num):
     return num * PIXEL_DEPTH
+
+def enso_label(enso, t):
+    if not enso['phase']:
+        return t['enso']['neutral']
+    return t['enso'][enso['strength']] + t['enso'][enso['phase']]
 
 # Add this helper function to the top section
 def adjust_date_range(year):
@@ -228,8 +235,14 @@ def load_winter_data(winter_year, db_path):
         }
     }
     
+    enso = {
+        'strength': row['enso_strength'],
+        'phase': row['enso_phase']
+    }
+
     # Return the complete data structure with daily data added
     return {
+        'enso': enso,
         'depths': depths,
         'milestones': milestones,
         'seasons': seasons,
@@ -800,8 +813,12 @@ def plot_snowdepth_snowfall_seasons(winter_year, data, lang='en'):
 
     metadata_text = f'{metadata["total_snowfall"]}: {total_snow:4d} cm\n{metadata["max_snow_depth"]}: {max_depth:4d} cm'
 
-    ax.text(0, 1, metadata_text,
+    metadata_box = ax.text(0, 1, metadata_text,
             transform=ax.transAxes, verticalalignment='top', fontsize=pxd(14))
+    # Same gap below the metadata as the title's pad above it
+    ax.annotate(enso_label(data['enso'], t), xy=(0, 0), xycoords=metadata_box,
+                xytext=(0, -pxd(20)), textcoords='offset points', va='top', fontsize=pxd(14),
+                color=ENSO_COLORS.get(data['enso']['phase'], 'black'))
 
     return fig
 
@@ -1355,8 +1372,12 @@ def plot_snowdepth_snowfall_seasons_temps(winter_year, data, lang='en'):
     #         metadata_text += f'\n{metadata.get("temp_min", "Min Temp")}: {temp_min:.1f}°C'
     #         metadata_text += f'\n{metadata.get("temp_max", "Max Temp")}: {temp_max:.1f}°C'
     
-    ax.text(0, 1, metadata_text,
+    metadata_box = ax.text(0, 1, metadata_text,
             transform=ax.transAxes, verticalalignment='top', fontsize=pxd(14))
+    # Same gap below the metadata as the title's pad above it
+    ax.annotate(enso_label(data['enso'], t), xy=(0, 0), xycoords=metadata_box,
+                xytext=(0, -pxd(20)), textcoords='offset points', va='top', fontsize=pxd(14),
+                color=ENSO_COLORS.get(data['enso']['phase'], 'black'))
 
     return fig
 

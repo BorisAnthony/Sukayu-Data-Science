@@ -19,6 +19,15 @@ TRANSLATIONS = {
             'lst': 'last snowfall',
             'fin': 'Snow depth 0'
         },
+        'enso': {
+            'Weak': 'Weak ',
+            'Moderate': 'Moderate ',
+            'Strong': 'Strong ',
+            'Very Strong': 'Very Strong ',
+            'El Niño': 'El Niño',
+            'La Niña': 'La Niña',
+            'neutral': 'ENSO Neutral'
+        },
         'date_formats': {
             'm_d': '%b %d',  # Jan 01
             'm': '%b'         # Jan
@@ -42,6 +51,15 @@ TRANSLATIONS = {
             'lst_subs': '連続終雪\n3日>5cm/日',
             'lst': '終雪',
             'fin': '積雪0'
+        },
+        'enso': {
+            'Weak': '弱い',
+            'Moderate': '中程度の',
+            'Strong': '強い',
+            'Very Strong': '非常に強い',
+            'El Niño': 'エルニーニョ',
+            'La Niña': 'ラニーニャ',
+            'neutral': '平常'
         },
         'date_formats': {
             'm_d': '%m月%d日',  # 01月01日
