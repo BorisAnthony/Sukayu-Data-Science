@@ -6,7 +6,10 @@ from Process_Data import ProcessData
 def main():
     # Call the main functions of the other scripts
     ExpandDatabase.expand_database()
-    ScrapeENSO.scrape_enso()
+    try:
+        ScrapeENSO.scrape_enso()
+    except RuntimeError as e:
+        print(f"{e}\nENSO - Continuing with the saved ENSO data")
     ProcessData.process_data()
     # GenerateHeatmaps.generate_heatmaps()
     # GenerateHeatmaps.generate_html()

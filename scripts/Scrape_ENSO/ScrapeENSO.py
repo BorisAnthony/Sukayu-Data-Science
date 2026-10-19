@@ -1,5 +1,6 @@
 import json
 import re
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
@@ -41,17 +42,22 @@ class RowParser(HTMLParser):
             self.cell += data
 
 
-def parse_code(code):
+def parse_code(code, season):
     if code is None:
         return {"strength": None, "phase": None}
+    if code[:-1] not in STRENGTHS or code[-1] not in TYPES:
+        raise RuntimeError(f"ENSO - Unknown code '{code}' for season {season}. Existing {OUTPUT_PATH} left unchanged.")
     return {"strength": STRENGTHS[code[:-1]], "phase": TYPES[code[-1]]}
 
 
 def scrape_enso():
     # ponytail: the site blocks the default Python user agent (406)
     request = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(request) as response:
-        html = response.read().decode("latin-1")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            html = response.read().decode("latin-1")
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise RuntimeError(f"ENSO - Site not reachable: {URL} ({e}). Existing {OUTPUT_PATH} left unchanged.") from e
 
     parser = RowParser()
     parser.feed(html)
@@ -62,10 +68,16 @@ def scrape_enso():
         if len(row) < 2 or not re.fullmatch(r"\d{4}-\d{4}", row[1]):
             continue
         code = row[0].replace("\xa0", "") or None
-        seasons[row[1][:5] + row[1][-2:]] = {"code": code, **parse_code(code)}
+        seasons[row[1][:5] + row[1][-2:]] = {"code": code, **parse_code(code, row[1])}
 
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
+    if not seasons:
+        raise RuntimeError(f"ENSO - No season rows found in the HTML of {URL}, the page layout may have changed. Existing {OUTPUT_PATH} left unchanged.")
+
+    # Write to a temporary file first, so a failed write can't leave a half-written JSON
+    temp_path = OUTPUT_PATH + ".tmp"
+    with open(temp_path, "w", encoding="utf-8") as file:
         json.dump(seasons, file, indent=2, ensure_ascii=False)
+    os.replace(temp_path, OUTPUT_PATH)
     print(f"Wrote {len(seasons)} seasons to {OUTPUT_PATH}")
 
 
