@@ -1,5 +1,10 @@
 {
   "1976-77": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1976-11-03",
@@ -84,6 +89,11 @@
     }
   },
   "1977-78": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1977-10-14",
@@ -168,6 +178,11 @@
     }
   },
   "1978-79": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1978-10-14",
@@ -252,6 +267,11 @@
     }
   },
   "1979-80": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1979-10-14",
@@ -336,6 +356,11 @@
     }
   },
   "1980-81": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1980-10-14",
@@ -420,6 +445,11 @@
     }
   },
   "1981-82": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1981-10-14",
@@ -504,6 +534,11 @@
     }
   },
   "1982-83": {
+    "enso": {
+      "code": "VSE",
+      "strength": "Very Strong",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1982-10-16",
@@ -588,6 +623,11 @@
     }
   },
   "1983-84": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1983-10-14",
@@ -672,6 +712,11 @@
     }
   },
   "1984-85": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1984-10-14",
@@ -756,6 +801,11 @@
     }
   },
   "1985-86": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1985-10-18",
@@ -840,6 +890,11 @@
     }
   },
   "1986-87": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1986-10-14",
@@ -924,6 +979,11 @@
     }
   },
   "1987-88": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1987-10-20",
@@ -1008,6 +1068,11 @@
     }
   },
   "1988-89": {
+    "enso": {
+      "code": "SL",
+      "strength": "Strong",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1988-10-14",
@@ -1092,6 +1157,11 @@
     }
   },
   "1989-90": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1989-10-14",
@@ -1176,6 +1246,11 @@
     }
   },
   "1990-91": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1990-10-14",
@@ -1260,6 +1335,11 @@
     }
   },
   "1991-92": {
+    "enso": {
+      "code": "VSE",
+      "strength": "Very Strong",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1991-10-15",
@@ -1344,6 +1424,11 @@
     }
   },
   "1992-93": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1992-10-17",
@@ -1428,6 +1513,11 @@
     }
   },
   "1993-94": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1993-10-14",
@@ -1512,6 +1602,11 @@
     }
   },
   "1994-95": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1994-10-17",
@@ -1596,6 +1691,11 @@
     }
   },
   "1995-96": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1995-10-14",
@@ -1680,6 +1780,11 @@
     }
   },
   "1996-97": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1996-10-14",
@@ -1764,6 +1869,11 @@
     }
   },
   "1997-98": {
+    "enso": {
+      "code": "VSE",
+      "strength": "Very Strong",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1997-10-14",
@@ -1848,6 +1958,11 @@
     }
   },
   "1998-99": {
+    "enso": {
+      "code": "SL",
+      "strength": "Strong",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1998-10-23",
@@ -1932,6 +2047,11 @@
     }
   },
   "1999-00": {
+    "enso": {
+      "code": "SL",
+      "strength": "Strong",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "1999-10-14",
@@ -2016,6 +2136,11 @@
     }
   },
   "2000-01": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2000-10-14",
@@ -2100,6 +2225,11 @@
     }
   },
   "2001-02": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2001-10-14",
@@ -2184,6 +2314,11 @@
     }
   },
   "2002-03": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2002-10-17",
@@ -2268,6 +2403,11 @@
     }
   },
   "2003-04": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2003-10-14",
@@ -2352,6 +2492,11 @@
     }
   },
   "2004-05": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2004-10-14",
@@ -2436,6 +2581,11 @@
     }
   },
   "2005-06": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2005-10-19",
@@ -2520,6 +2670,11 @@
     }
   },
   "2006-07": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2006-10-14",
@@ -2604,6 +2759,11 @@
     }
   },
   "2007-08": {
+    "enso": {
+      "code": "SL",
+      "strength": "Strong",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2007-10-14",
@@ -2688,6 +2848,11 @@
     }
   },
   "2008-09": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2008-10-14",
@@ -2772,6 +2937,11 @@
     }
   },
   "2009-10": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2009-10-14",
@@ -2856,6 +3026,11 @@
     }
   },
   "2010-11": {
+    "enso": {
+      "code": "SL",
+      "strength": "Strong",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2010-10-21",
@@ -2940,6 +3115,11 @@
     }
   },
   "2011-12": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2011-10-14",
@@ -3024,6 +3204,11 @@
     }
   },
   "2012-13": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2012-10-15",
@@ -3108,6 +3293,11 @@
     }
   },
   "2013-14": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2013-10-19",
@@ -3192,6 +3382,11 @@
     }
   },
   "2014-15": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2014-10-14",
@@ -3276,6 +3471,11 @@
     }
   },
   "2015-16": {
+    "enso": {
+      "code": "VSE",
+      "strength": "Very Strong",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2015-10-14",
@@ -3360,6 +3560,11 @@
     }
   },
   "2016-17": {
+    "enso": {
+      "code": "ML",
+      "strength": "Moderate",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2016-10-14",
@@ -3444,6 +3649,11 @@
     }
   },
   "2017-18": {
+    "enso": {
+      "code": "ML",
+      "strength": "Moderate",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2017-10-14",
@@ -3528,6 +3738,11 @@
     }
   },
   "2018-19": {
+    "enso": {
+      "code": "WE",
+      "strength": "Weak",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2018-10-17",
@@ -3612,6 +3827,11 @@
     }
   },
   "2019-20": {
+    "enso": {
+      "code": null,
+      "strength": null,
+      "phase": null
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2019-10-17",
@@ -3696,6 +3916,11 @@
     }
   },
   "2020-21": {
+    "enso": {
+      "code": "ML",
+      "strength": "Moderate",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2020-10-14",
@@ -3780,6 +4005,11 @@
     }
   },
   "2021-22": {
+    "enso": {
+      "code": "ML",
+      "strength": "Moderate",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2021-10-18",
@@ -3864,6 +4094,11 @@
     }
   },
   "2022-23": {
+    "enso": {
+      "code": "ML",
+      "strength": "Moderate",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2022-10-14",
@@ -3948,6 +4183,11 @@
     }
   },
   "2023-24": {
+    "enso": {
+      "code": "ME",
+      "strength": "Moderate",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2023-10-14",
@@ -4032,6 +4272,11 @@
     }
   },
   "2024-25": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2024-10-20",
@@ -4116,6 +4361,11 @@
     }
   },
   "2025-26": {
+    "enso": {
+      "code": "WL",
+      "strength": "Weak",
+      "phase": "La Ni\u00f1a"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": "2025-10-19",
@@ -4200,16 +4450,21 @@
     }
   },
   "2026-27": {
+    "enso": {
+      "code": "SE",
+      "strength": "Strong",
+      "phase": "El Ni\u00f1o"
+    },
     "scandi_season_starts": {
       "avg_based": {
         "aut": null,
         "win": null,
-        "spr": "2026-03-01",
-        "sum": "2026-06-01"
+        "spr": "2027-03-01",
+        "sum": "2027-06-01"
       }
     },
     "snowdepths": {
-      "max": null,
+      "max": 0.0,
       "first": {
         "100": null,
         "150": null,
