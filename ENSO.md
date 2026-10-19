@@ -55,10 +55,10 @@ For each CodeString,
 
 ## Development
 
-A simple Python script at `./scripts/enso-scrape.py`, outputs a JSON object keyed by season to `./outputs/enso-seasons.json`
+A simple Python script at `./scripts/Scrape_ENSO/ScrapeENSO.py`, outputs a JSON object keyed by season to `./outputs/enso-seasons.json`
 
 Run it with:
 ```sh
-uv run scripts/enso-scrape.py
+uv run scripts/Scrape_ENSO/ScrapeENSO.py
 ```
 

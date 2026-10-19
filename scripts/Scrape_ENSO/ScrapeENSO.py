@@ -5,8 +5,8 @@ from html.parser import HTMLParser
 
 import os
 import sys
-# ./utilities
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "utilities"))
+# ../../utilities
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 from paths import OUTPUTS_DIR
 
 URL = "https://ggweather.com/enso/roni.htm"
@@ -47,7 +47,7 @@ def parse_code(code):
     return {"strength": STRENGTHS[code[:-1]], "phase": TYPES[code[-1]]}
 
 
-def main():
+def scrape_enso():
     # ponytail: the site blocks the default Python user agent (406)
     request = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request) as response:
@@ -70,4 +70,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    scrape_enso()
