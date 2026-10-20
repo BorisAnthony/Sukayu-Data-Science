@@ -1,6 +1,7 @@
 # ENSO Tracker
 
 Based on https://ggweather.com/enso/roni.htm
+Copyright © 2026, Golden Gate Weather Services. 
 
 ## Codes
 
@@ -62,3 +63,11 @@ Run it with:
 uv run scripts/Scrape_ENSO/ScrapeENSO.py
 ```
 
+---
+
+# Other Sources
+- https://psl.noaa.gov/data/timeseries/month/data/roni.csv
+- https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt
+
+- https://psl.noaa.gov/enso/dashboard.lanina.html
+- https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/#latest-data
