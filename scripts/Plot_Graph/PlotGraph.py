@@ -35,7 +35,7 @@ LANGS = list(TRANSLATIONS.keys())
 # ==============================================================================
 # CONSTANTS
 # Snow depth milestone constants
-RANGE_START = 100
+RANGE_START = 50
 RANGE_END = 600
 RANGE_STEP = 50
 # Temperature visualization constants
@@ -467,7 +467,7 @@ def plot_snowdepth_snowfall_seasons(winter_year, data, lang='en'):
     # depths = [500, 400, 300, 200, 100]  # Order matters for stacking
     depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
     # print(f"Depths: {depths}")
-    colors = ['#e6e6e6'] * 10
+    colors = ['#e6e6e6'] * len(depths)
     
     # First find the reference point for label alignment
     label_x = None
@@ -927,7 +927,7 @@ def plot_snowdepth_snowfall_seasons_temps(winter_year, data, lang='en'):
     # Draw snow depth blocks
     depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
     # print(f"Depths: {depths}")
-    colors = ['#e6e6e6'] * 10
+    colors = ['#e6e6e6'] * len(depths)
     
     # First find the reference point for label alignment
     label_x = None

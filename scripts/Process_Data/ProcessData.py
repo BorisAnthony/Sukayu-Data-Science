@@ -259,7 +259,7 @@ def process_data():
         # SNOWDEPTHS
 
         """Find the dates when snowdepths first reach 100, 200, 300, 400, and 500 cm."""
-        depths = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550]
+        depths = [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550]
         snowdepth_date_first = {}
 
         for depth in depths:
