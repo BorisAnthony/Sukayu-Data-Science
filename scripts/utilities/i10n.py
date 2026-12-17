@@ -8,6 +8,7 @@ TRANSLATIONS = {
             'sum': 'Summer'
         },
         'metadata': {
+            'location': 'Sukayu, Aomori, JP',
             'total_snowfall': 'Total snowfall',
             'max_snow_depth': 'Max snow depth',
             'cm': 'cm'
@@ -43,7 +44,8 @@ TRANSLATIONS = {
             'sum': '夏'
         },
         'metadata': {
-            'total_snowfall': '総降雪量　',
+            'location': '青森県 酸ヶ湯',
+            'total_snowfall': '総降雪量',
             'max_snow_depth': '最大積雪深',
             'cm': 'cm'
         },
