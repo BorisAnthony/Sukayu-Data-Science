@@ -102,3 +102,9 @@ uv run scripts/Plot_Graph/PlotGraph.py --help
 ```sh
 uv run scripts/Scrape_ENSO/ScrapeENSO.py
 ```
+
+## Troubleshooting
+
+**After moving the project folder**, the `.venv` keeps the old path and `uv` warns that `VIRTUAL_ENV` does not match. A virtual environment cannot be moved. To fix:
+1. Open a new terminal (or run `unset VIRTUAL_ENV`).
+2. In the project folder, run `rm -rf .venv && uv sync`.
