@@ -385,6 +385,119 @@ def plot_seasons_only(winter_year, data, lang='en'):
 
 
 # ------------------------------------------------------------------------------
+# Snow Depth & Snowfall (shared by both snow depth charts)
+def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats):
+    """Draw daily snowfall bars, the daily snowdepth line and the snow depth blocks, above Y=0."""
+
+    # Plot daily snowfall as bars
+    if 'daily_data' in data and not data['daily_data'].empty:
+        # Extract snowfall data
+        daily_data = data['daily_data']
+        
+        # Filter out NaN values
+        valid_snowfall = daily_data.dropna(subset=['snowfall'])
+        
+        # Plot snowfall bars
+        ax.bar(valid_snowfall['update_date'], 
+            valid_snowfall['snowfall'],
+            width=0.75,  # 1 day width
+            color='#4682B4',  # Steel blue color
+            alpha=1,
+            zorder=5000)  # Above the background, below the milestones
+
+        # Plot daily snowdepth as a line (same Y scale as the depth blocks)
+        if DEPTH_LINE:
+            ax.plot(daily_data['update_date'],
+                    daily_data['snowdepth'].where(daily_data['snowdepth'] > 0),
+                    color='black',
+                    linestyle='-',
+                    linewidth=pxd(0.5),
+                    zorder=4000)  # Below snowfall bars, above depth blocks
+
+
+    # Draw snow depth blocks
+    # depths = [500, 400, 300, 200, 100]  # Order matters for stacking
+    depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
+    # print(f"Depths: {depths}")
+    colors = ['#e6e6e6'] * len(depths)
+    
+    # Draw snow depth blocks
+    for i, (depth, color) in enumerate(zip(depths, colors)):
+        if data['milestones'][f'{depth}cm'][0][0] is not None:
+            start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
+            end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
+            
+            base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
+            
+            # Draw borders and fills as before...
+            trans = transforms.ScaledTranslation(0, 1/DPI, fig.dpi_scale_trans)
+            line_trans = ax.transData + trans
+            ax.plot([start_date, end_date], [depth, depth], color='#999999', 
+                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
+
+            trans = transforms.ScaledTranslation(-1/DPI, 0, fig.dpi_scale_trans)
+            line_trans = ax.transData + trans
+            ax.plot([start_date, start_date], [0, depth], color='#999999', 
+                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
+
+            trans = transforms.ScaledTranslation(1/DPI, 0, fig.dpi_scale_trans)
+            line_trans = ax.transData + trans
+            ax.plot([end_date, end_date], [0, depth], color='#999999', 
+                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
+
+            ax.fill_between([start_date, end_date], [depth, depth], [0, 0], 
+                          color=color, alpha=1, zorder=base_zorder + 2)
+
+            # Add start and end date labels for each block
+            start_label = start_date.strftime(date_formats['m_d'])
+            end_label = end_date.strftime(date_formats['m_d'])
+            
+            # Start date: 2 days left, 5px up, right aligned
+            ax.text(start_date - timedelta(days=2), depth + 5, start_label,
+                   horizontalalignment='right', verticalalignment='bottom',
+                   color='#999999', size='small', zorder=base_zorder + 3)
+            
+            # End date: 2 days right, 5px up, left aligned
+            ax.text(end_date + timedelta(days=2), depth + 5, end_label,
+                   horizontalalignment='left', verticalalignment='bottom',
+                   color='#999999', size='small', zorder=base_zorder + 3)
+
+            # # DEPRECATED (for now): Label using the reference point       
+            # # (needed label_x and block_count, removed when this helper was extracted; see git history)
+            # # Label using the reference point
+            # # Draw small line above label (except for first actual block)
+            # if block_count > 0:  # If not the first block we've drawn
+            #     # Line should be same color/width as borders
+            #     # Position it 10px above the text which is at depth-10
+            #     line_y = depth + 1  # text is at depth-10, so line goes 10px above that
+                
+            #     # Draw a short line (e.g., 10px wide centered on the label position)
+            #     line_start = label_x - timedelta(days=7)  # Adjust days to control line width
+            #     line_end = label_x + timedelta(days=7)
+                
+            #     ax.plot([line_start, line_end], [line_y, line_y], 
+            #            color='#999999', linewidth=1, zorder=1000)  # Just below label zorder
+            
+            #     # Draw label with background
+            #     ax.text(label_x, depth-10, f'{depth}cm',
+            #            horizontalalignment='center', verticalalignment='top',
+            #            color='#999999',
+            #            bbox=dict(
+            #             facecolor='#e6e6e6', 
+            #             edgecolor='none', 
+            #             pad=6
+            #             ),
+            #            zorder=990)
+
+            # else:
+            #     # First block label without background
+            #     ax.text(label_x, depth-10, f'{depth}cm',
+            #            horizontalalignment='center', verticalalignment='top',
+            #            color='#999999',
+            #            zorder=1000)
+
+
+# ------------------------------------------------------------------------------
 # Plot Winter Snow Depth
 def plot_snowdepth_snowfall_seasons(winter_year, data, lang='en'):
     
@@ -449,127 +562,7 @@ def plot_snowdepth_snowfall_seasons(winter_year, data, lang='en'):
     # print(f"Actual number of days: {(end_date - start_date).days}")
 
 
-    # Plot daily snowfall as bars
-    if 'daily_data' in data and not data['daily_data'].empty:
-        # Extract snowfall data
-        daily_data = data['daily_data']
-        
-        # Filter out NaN values
-        valid_snowfall = daily_data.dropna(subset=['snowfall'])
-        
-        # Plot snowfall bars
-        ax.bar(valid_snowfall['update_date'], 
-            valid_snowfall['snowfall'],
-            width=0.75,  # 1 day width
-            color='#4682B4',  # Steel blue color
-            alpha=1,
-            zorder=5000)  # Above the background, below the milestones
-
-        # Plot daily snowdepth as a line (same Y scale as the depth blocks)
-        if DEPTH_LINE:
-            ax.plot(daily_data['update_date'],
-                    daily_data['snowdepth'].where(daily_data['snowdepth'] > 0),
-                    color='black',
-                    linestyle='-',
-                    linewidth=pxd(0.5),
-                    zorder=4000)  # Below snowfall bars, above depth blocks
-
-
-    # Draw snow depth blocks
-    # depths = [500, 400, 300, 200, 100]  # Order matters for stacking
-    depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
-    # print(f"Depths: {depths}")
-    colors = ['#e6e6e6'] * len(depths)
-    
-    # First find the reference point for label alignment
-    label_x = None
-    for depth in depths:
-        if data['milestones'][f'{depth}cm'][0][0] is not None:
-            start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
-            end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
-            label_x = start_date + (end_date - start_date)/2
-            break  # Use the first valid block's midpoint
-    
-    # If no blocks found, fall back to February 15th
-    if label_x is None:
-        label_x = datetime(year + 1, 2, 15)
-    
-    # Draw snow depth blocks
-    block_count = 0  # Counter for blocks that actually get drawn
-    for i, (depth, color) in enumerate(zip(depths, colors)):
-        if data['milestones'][f'{depth}cm'][0][0] is not None:
-            start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
-            end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
-            
-            base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
-            
-            # Draw borders and fills as before...
-            trans = transforms.ScaledTranslation(0, 1/DPI, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date, end_date], [depth, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            trans = transforms.ScaledTranslation(-1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date, start_date], [0, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            trans = transforms.ScaledTranslation(1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([end_date, end_date], [0, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            ax.fill_between([start_date, end_date], [depth, depth], [0, 0], 
-                          color=color, alpha=1, zorder=base_zorder + 2)
-
-            # Add start and end date labels for each block
-            start_label = start_date.strftime(date_formats['m_d'])
-            end_label = end_date.strftime(date_formats['m_d'])
-            
-            # Start date: 2 days left, 5px up, right aligned
-            ax.text(start_date - timedelta(days=2), depth + 5, start_label,
-                   horizontalalignment='right', verticalalignment='bottom',
-                   color='#999999', size='small', zorder=base_zorder + 3)
-            
-            # End date: 2 days right, 5px up, left aligned
-            ax.text(end_date + timedelta(days=2), depth + 5, end_label,
-                   horizontalalignment='left', verticalalignment='bottom',
-                   color='#999999', size='small', zorder=base_zorder + 3)
-
-            # # DEPRECATED (for now): Label using the reference point       
-            # # Label using the reference point
-            # # Draw small line above label (except for first actual block)
-            # if block_count > 0:  # If not the first block we've drawn
-            #     # Line should be same color/width as borders
-            #     # Position it 10px above the text which is at depth-10
-            #     line_y = depth + 1  # text is at depth-10, so line goes 10px above that
-                
-            #     # Draw a short line (e.g., 10px wide centered on the label position)
-            #     line_start = label_x - timedelta(days=7)  # Adjust days to control line width
-            #     line_end = label_x + timedelta(days=7)
-                
-            #     ax.plot([line_start, line_end], [line_y, line_y], 
-            #            color='#999999', linewidth=1, zorder=1000)  # Just below label zorder
-            
-            #     # Draw label with background
-            #     ax.text(label_x, depth-10, f'{depth}cm',
-            #            horizontalalignment='center', verticalalignment='top',
-            #            color='#999999',
-            #            bbox=dict(
-            #             facecolor='#e6e6e6', 
-            #             edgecolor='none', 
-            #             pad=6
-            #             ),
-            #            zorder=990)
-
-            # else:
-            #     # First block label without background
-            #     ax.text(label_x, depth-10, f'{depth}cm',
-            #            horizontalalignment='center', verticalalignment='top',
-            #            color='#999999',
-            #            zorder=1000)
-            
-            block_count += 1  # Increment counter only for blocks that get drawn
+    draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats)
 
     # Create season blocks along x-axis
     seasons = data['seasons']
@@ -920,96 +913,7 @@ def plot_snowdepth_snowfall_seasons_temps(winter_year, data, lang='en'):
     # print(f"Fixed width in pixels: {FIXED_WIDTH_PX}")
     # print(f"Actual number of days: {(end_date - start_date).days}")
 
-    # Plot daily snowfall as bars
-    if 'daily_data' in data and not data['daily_data'].empty:
-        # Extract snowfall data
-        daily_data = data['daily_data']
-        
-        # Filter out NaN values
-        valid_snowfall = daily_data.dropna(subset=['snowfall'])
-        
-        # Plot snowfall bars
-        ax.bar(valid_snowfall['update_date'], 
-            valid_snowfall['snowfall'],
-            width=0.75,  # 1 day width
-            color='#4682B4',  # Steel blue color
-            alpha=1,
-            zorder=5000)  # Above the background, below the milestones
-
-        # Plot daily snowdepth as a line (same Y scale as the depth blocks)
-        if DEPTH_LINE:
-            ax.plot(daily_data['update_date'],
-                    daily_data['snowdepth'].where(daily_data['snowdepth'] > 0),
-                    color='black',
-                    linestyle='-',
-                    linewidth=pxd(0.5),
-                    zorder=4000)  # Below snowfall bars, above depth blocks
-
-    # Draw snow depth blocks
-    depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
-    # print(f"Depths: {depths}")
-    colors = ['#e6e6e6'] * len(depths)
-    
-    # First find the reference point for label alignment
-    label_x = None
-    for depth in depths:
-        if data['milestones'][f'{depth}cm'][0][0] is not None:
-            start_date_str = data['milestones'][f'{depth}cm'][0][0]
-            end_date_str = data['milestones'][f'{depth}cm'][0][1]
-            start_date_obj = datetime.strptime(start_date_str, '%Y-%m-%d')
-            end_date_obj = datetime.strptime(end_date_str, '%Y-%m-%d')
-            label_x = start_date_obj + (end_date_obj - start_date_obj)/2
-            break  # Use the first valid block's midpoint
-    
-    # If no blocks found, fall back to February 15th
-    if label_x is None:
-        label_x = datetime(year + 1, 2, 15)
-    
-    # Draw snow depth blocks
-    block_count = 0  # Counter for blocks that actually get drawn
-    for i, (depth, color) in enumerate(zip(depths, colors)):
-        if data['milestones'][f'{depth}cm'][0][0] is not None:
-            start_date_str = data['milestones'][f'{depth}cm'][0][0]
-            end_date_str = data['milestones'][f'{depth}cm'][0][1]
-            start_date_obj = datetime.strptime(start_date_str, '%Y-%m-%d')
-            end_date_obj = datetime.strptime(end_date_str, '%Y-%m-%d')
-            
-            base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
-            
-            # Draw borders and fills as before...
-            trans = transforms.ScaledTranslation(0, 1/DPI, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date_obj, end_date_obj], [depth, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            trans = transforms.ScaledTranslation(-1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date_obj, start_date_obj], [0, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            trans = transforms.ScaledTranslation(1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([end_date_obj, end_date_obj], [0, depth], color='#999999', 
-                   linewidth=pxd(1), zorder=base_zorder + 1, transform=line_trans)
-
-            ax.fill_between([start_date_obj, end_date_obj], [depth, depth], [0, 0], 
-                          color=color, alpha=1, zorder=base_zorder + 2)
-
-            # Add start and end date labels for each block
-            start_label = start_date_obj.strftime(date_formats['m_d'])
-            end_label = end_date_obj.strftime(date_formats['m_d'])
-            
-            # Start date: 2 days left, 5px up, right aligned
-            ax.text(start_date_obj - timedelta(days=2), depth + 5, start_label,
-                   horizontalalignment='right', verticalalignment='bottom',
-                   color='#999999', size='small', zorder=base_zorder + 3)
-            
-            # End date: 2 days right, 5px up, left aligned
-            ax.text(end_date_obj + timedelta(days=2), depth + 5, end_label,
-                   horizontalalignment='left', verticalalignment='bottom',
-                   color='#999999', size='small', zorder=base_zorder + 3)
-            
-            block_count += 1  # Increment counter only for blocks that get drawn
+    draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats)
 
     # SEASON BLOCKS WITH TEMPERATURE OVERLAY
     seasons = data['seasons']
