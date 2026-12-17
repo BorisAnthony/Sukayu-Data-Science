@@ -38,6 +38,7 @@ LANGS = list(TRANSLATIONS.keys())
 RANGE_START = 50
 RANGE_END = 600
 RANGE_STEP = 50
+DEPTH_LINE = True  # Draw the daily snowdepth line (--no-depth-line turns it off)
 # Temperature visualization constants
 TEMP_MAX = 15  # Maximum temperature shown (°C)
 TEMP_MIN = -15  # Minimum temperature shown (°C)
@@ -77,6 +78,8 @@ def parse_arguments():
                         help='Generate temp-less visualizations (default: False)')
     parser.add_argument('--seasons-only', dest='seasons_only', action='store_true', default=False,
                         help='Generate seasons-only visualizations (default: False)')
+    parser.add_argument('--no-depth-line', dest='depth_line', action='store_false',
+                        help='Do not draw the daily snowdepth line (default: drawn)')
     
     # Winter year selection
     parser.add_argument('--winters', dest='winters', type=str, nargs='+',
@@ -461,6 +464,15 @@ def plot_snowdepth_snowfall_seasons(winter_year, data, lang='en'):
             color='#4682B4',  # Steel blue color
             alpha=1,
             zorder=5000)  # Above the background, below the milestones
+
+        # Plot daily snowdepth as a line (same Y scale as the depth blocks)
+        if DEPTH_LINE:
+            ax.plot(daily_data['update_date'],
+                    daily_data['snowdepth'].where(daily_data['snowdepth'] > 0),
+                    color='black',
+                    linestyle='-',
+                    linewidth=pxd(0.5),
+                    zorder=4000)  # Below snowfall bars, above depth blocks
 
 
     # Draw snow depth blocks
@@ -923,6 +935,15 @@ def plot_snowdepth_snowfall_seasons_temps(winter_year, data, lang='en'):
             color='#4682B4',  # Steel blue color
             alpha=1,
             zorder=5000)  # Above the background, below the milestones
+
+        # Plot daily snowdepth as a line (same Y scale as the depth blocks)
+        if DEPTH_LINE:
+            ax.plot(daily_data['update_date'],
+                    daily_data['snowdepth'].where(daily_data['snowdepth'] > 0),
+                    color='black',
+                    linestyle='-',
+                    linewidth=pxd(0.5),
+                    zorder=4000)  # Below snowfall bars, above depth blocks
 
     # Draw snow depth blocks
     depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
@@ -1592,6 +1613,7 @@ if __name__ == "__main__":
     
     # Override the global LANGS variable with the command-line specified languages
     LANGS = args.languages
+    DEPTH_LINE = args.depth_line
     
     # Create output directories if they don't exist
     viz_types = []
