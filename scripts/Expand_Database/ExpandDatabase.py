@@ -17,7 +17,8 @@ from database_ops import (
     create_new_table,
     copy_data_to_new_table,
     update_rows,
-    calculate_and_update_rolling_averages
+    calculate_and_update_rolling_averages,
+    calculate_and_update_season_snowfall_acc
 )
 
 
@@ -57,7 +58,10 @@ def expand_database():
 
     # Calculate and update 7-day centered rolling averages
     calculate_and_update_rolling_averages(cursor)
-    
+
+    # Calculate and update the season's accumulated snowfall so far
+    calculate_and_update_season_snowfall_acc(cursor)
+
     # Drop the old table
     cursor.execute("DROP TABLE obs_sukayu_daily")
     

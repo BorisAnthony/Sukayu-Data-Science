@@ -23,7 +23,8 @@ TRANSLATIONS = {
             'lst': 'last snowfall',
             'fin': 'Snow depth 0',
             'max_depth': 'Max snow depth',
-            'max_depth_so_far': 'Max snow depth so far'
+            'max_depth_so_far': 'Max snow depth so far',
+            'acc_exit': 'Snowfall >'
         },
         'enso': {
             'Weak': 'Weak ',
@@ -62,7 +63,8 @@ TRANSLATIONS = {
             'lst': '終雪',
             'fin': '積雪0',
             'max_depth': '最大積雪深',
-            'max_depth_so_far': '現時点の最大積雪深'
+            'max_depth_so_far': '現時点の最大積雪深',
+            'acc_exit': '累積降雪量 >'
         },
         'enso': {
             'Weak': '弱い',
