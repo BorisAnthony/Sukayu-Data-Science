@@ -17,7 +17,9 @@ TRANSLATIONS = {
             'fst_subs': '1st substantial snowfall\n3 days > 5 cm/day',
             'lst_subs': 'last substantial snowfall\n3 days > 5cm/day',
             'lst': 'last snowfall',
-            'fin': 'Snow depth 0'
+            'fin': 'Snow depth 0',
+            'max_depth': 'Max snow depth',
+            'max_depth_so_far': 'Max snow depth so far'
         },
         'enso': {
             'Weak': 'Weak ',
@@ -50,7 +52,9 @@ TRANSLATIONS = {
             'fst_subs': '連続降雪\n3日>5cm/日',
             'lst_subs': '連続終雪\n3日>5cm/日',
             'lst': '終雪',
-            'fin': '積雪0'
+            'fin': '積雪0',
+            'max_depth': '最大積雪深',
+            'max_depth_so_far': '現時点の最大積雪深'
         },
         'enso': {
             'Weak': '弱い',
