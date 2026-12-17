@@ -84,6 +84,7 @@ COLOR_Y_GRID = '#333333'            # Depth axis grid lines
 # ENSO label colours, same red & blue as the temperature labels
 ENSO_COLORS = {'El Niño': COLOR_TEMP_WARM, 'La Niña': COLOR_TEMP_COLD}
 COLOR_ENSO_NEUTRAL = 'black'
+COLOR_ATTRIBUTION = '#999999'       # JMA source attribution (bottom-left)
 
 # STYLE: LINE WIDTHS (in px at 1x; most uses are scaled with pxd())
 # TODO: Make the seasons band top line consistent across all outputs.
@@ -129,6 +130,11 @@ LAYOUTS = {
         'x_spine': ('data', -200),
     },
 }
+
+# JMA attribution, bottom-left of every render (required by JMA's terms of use)
+ATTRIBUTION_FONT_SIZE = 'xx-small'  # Relative to the base font size
+ATTRIBUTION_BOTTOM_PX = 4           # Gap between the attribution and the bottom edge of the image (px at 1x)
+SEASONS_ONLY_ATTRIBUTION_PX = 28    # Extra band below the seasons-only strip, for the attribution
 # SEASON_BLOCK_HEIGHT = 180  # Increased height for season blocks to accommodate temperature chart
 
 
@@ -338,6 +344,14 @@ def load_winter_data(winter_year, db_path):
 
 
 # ------------------------------------------------------------------------------
+# JMA Attribution
+def draw_attribution(fig, text, x, y):
+    """Bottom-left JMA source citation and processing statement, as JMA's terms of use require."""
+    fig.text(x, y, text, horizontalalignment='left', verticalalignment='bottom',
+             fontsize=ATTRIBUTION_FONT_SIZE, color=COLOR_ATTRIBUTION)
+
+
+# ------------------------------------------------------------------------------
 # Plot Winter Seasons Only
 def plot_seasons_only(winter_year, data, lang='en'):
     """
@@ -357,8 +371,8 @@ def plot_seasons_only(winter_year, data, lang='en'):
     FIXED_WIDTH_PX = 1525  # Fixed graph width in pixels
     SEASON_BLOCK_HEIGHT_PX = 40  # Height of season blocks in pixels
     VERTICAL_PADDING_PX = 20  # Padding above and below blocks
-    FIXED_HEIGHT_PX = SEASON_BLOCK_HEIGHT_PX + VERTICAL_PADDING_PX * 2
-    
+    FIXED_HEIGHT_PX = SEASON_BLOCK_HEIGHT_PX + VERTICAL_PADDING_PX * 2 + SEASONS_ONLY_ATTRIBUTION_PX
+
     # Matplotlib requires inches and DPI
     DPI = 100  # Fixed DPI
     # Convert pixels to inches for matplotlib
@@ -367,7 +381,9 @@ def plot_seasons_only(winter_year, data, lang='en'):
     
     # Create figure with exact size
     fig = plt.figure(figsize=(width_in, height_in), dpi=DPI)
-    ax = fig.add_axes([0, 0, 1, 1])  # Uses full figure area
+    # Strip uses the full width, above the attribution band
+    band = SEASONS_ONLY_ATTRIBUTION_PX / FIXED_HEIGHT_PX
+    ax = fig.add_axes([0, band, 1, 1 - band])
     
     # Date range - must match full graph
     # year = int(winter_year.split('-')[0])
@@ -455,7 +471,9 @@ def plot_seasons_only(winter_year, data, lang='en'):
     # Remove all ticks and labels
     ax.set_xticks([])
     ax.set_yticks([])
-    
+
+    draw_attribution(fig, t['metadata']['attribution'], 8 / FIXED_WIDTH_PX, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
+
     return fig
 
 
@@ -1037,6 +1055,9 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                 fontsize=pxd(13), weight='bold', color=COLOR_TOTAL_SNOWFALL)
     ax.annotate(f'{metadata["total_snowfall"]} ', xy=(0, 0), xycoords=total_value,
                 ha='right', va='bottom', fontsize=pxd(13), color=COLOR_TOTAL_SNOWFALL)
+
+    # JMA attribution, bottom-left, aligned with the chart's left edge
+    draw_attribution(fig, metadata['attribution'], ax.get_position().x0, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
 
     return fig
 
