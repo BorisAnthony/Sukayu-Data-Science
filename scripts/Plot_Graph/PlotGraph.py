@@ -63,7 +63,9 @@ COLOR_SNOWFALL = '#4682B4'          # Daily snowfall bars (steel blue)
 COLOR_SNOWFALL_MARKER = '#2778BE'       # First / last snowfall
 COLOR_SNOWFALL_SUBS_MARKER = '#325C81'  # First / last substantial snowfall
 COLOR_SNOWFALL_TOTAL = COLOR_SNOWFALL_SUBS_MARKER  # Header: total snowfall, same as max depth
-COLOR_SNOWFALL_ACC_LINE = "#71B8F5"     # Experimental: season-to-date cumulative snowfall line
+COLOR_SNOWFALL_ACC_LINE = COLOR_SNOWFALL_MARKER     # Experimental: season-to-date cumulative snowfall line
+COLOR_SNOWFALL_ACC_EXIT_LABEL = COLOR_SNOWFALL_SUBS_MARKER  # Experimental: label where the cumulative line goes off-chart
+COLOR_SNOWFALL_ACC_EXIT_MARKER = COLOR_SNOWFALL_SUBS_MARKER  # Experimental: marker where the cumulative line goes off-chart
 # Snow Depth
 COLOR_DEPTH_MAX_MARKER = "#A055A3"    # Max snow depth marker (tick and labels)
 COLOR_DEPTH_LINE = "#C472C9"          # Daily snowdepth line
@@ -95,9 +97,10 @@ COLOR_ATTRIBUTION = '#999999'       # JMA source attribution (bottom-left)
 LW_BASELINE = 0.5
 LW_JAN1_TICK = 2
 LW_DEPTH_LINE = 1.5
-LW_SNOWFALL_ACC_LINE = 0.5
+LW_SNOWFALL_ACC_LINE = 1
 LW_MAX_DEPTH_TICK = 1       # Max snow depth and "fin" marker ticks
 MAX_DEPTH_TICK_HEIGHT = 30  # In chart units (cm); clears the depth block date labels
+ACC_EXIT_DROP = 1          # Experimental: off-chart label and tick sit this far (cm) below the top grid line
 LW_DEPTH_BLOCK_EDGE = 1
 LW_MARKER = 2               # Snowfall markers
 LW_TEMP_LINE = 1.5
@@ -513,6 +516,35 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
         acc = daily_data['snowfall_season_acc_sofar']
         ax.plot(daily_data['update_date'], acc.where(acc > 0),
                 color=COLOR_SNOWFALL_ACC_LINE, linewidth=pxd(LW_SNOWFALL_ACC_LINE), zorder=10000)  # Above everything
+
+        # Label the day the cumulative line goes off-chart, right-aligned just left of the line
+        over_top = daily_data[acc > RANGE_END]
+        if not over_top.empty:
+            over_date = over_top['update_date'].iloc[0]
+
+            # Tick and label sit just below the top of the chart, clear of the top grid line
+            tick_y = RANGE_END - ACC_EXIT_DROP
+
+            # Line's date at the label's bottom edge, so the label clears the (rising) line
+            label_x = daily_data[acc > tick_y - 40]['update_date'].iloc[0] - timedelta(days=6)
+
+            # Dotted tick from where the line crosses tick_y (interpolated between the two days)
+            #   leftwards, stopping short of the label
+            i = daily_data.index.get_loc(daily_data[acc > tick_y].index[0])
+            prev_date, prev_acc = daily_data['update_date'].iloc[i - 1], acc.iloc[i - 1]
+            cross_date = daily_data['update_date'].iloc[i]
+            tick_x = prev_date + (cross_date - prev_date) * (tick_y - prev_acc) / (acc.iloc[i] - prev_acc)
+            ax.plot([label_x + timedelta(days=2), tick_x], [tick_y, tick_y],
+                    color=COLOR_SNOWFALL_ACC_EXIT_MARKER, linewidth=pxd(LW_MAX_DEPTH_TICK),
+                    linestyle=':', zorder=10000, clip_on=False)
+
+            # Top of the label lines up with the tick
+            ax.text(label_x, tick_y, over_date.strftime(date_formats['m_d']),
+                    horizontalalignment='right', verticalalignment='top',
+                    color=COLOR_SNOWFALL_ACC_EXIT_LABEL, weight='bold', zorder=10000)
+            ax.text(label_x, tick_y - 20, f"{markers['acc_exit']} {RANGE_END} cm",
+                    horizontalalignment='right', verticalalignment='top',
+                    color=COLOR_SNOWFALL_ACC_EXIT_LABEL, size='small', zorder=10000)
 
         # Mark the season's max snowdepth (first day it was reached)
         snowdepth = daily_data['snowdepth']
