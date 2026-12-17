@@ -26,6 +26,7 @@ def create_new_table(cursor):
             wind_speed_amp REAL,
             sunshine REAL,
             snowfall REAL,
+            snowfall_season_acc_sofar REAL,
             snowdepth REAL,
             prec_total REAL,
             prec_max_1x REAL,
@@ -60,6 +61,7 @@ def copy_data_to_new_table(cursor):
             wind_speed_amp,
             sunshine,
             snowfall,
+            snowfall_season_acc_sofar,
             snowdepth,
             prec_total,
             prec_max_1x,
@@ -89,6 +91,7 @@ def copy_data_to_new_table(cursor):
             NULL,
             sunshine,
             snowfall,
+            NULL,
             snowdepth,
             prec_total,
             prec_max_1x,
@@ -136,3 +139,23 @@ def calculate_and_update_rolling_averages(cursor):
               temp_avg_7dcra_std = ?, temp_hgh_7dcra_std = ?, temp_low_7dcra_std = ?
             WHERE rowid = ?
         """, (row['temp_avg_7dcra'], row['temp_hgh_7dcra'], row['temp_low_7dcra'], row['temp_avg_7dcra_std'], row['temp_hgh_7dcra_std'], row['temp_low_7dcra_std'], row['rowid']))
+
+def calculate_and_update_season_snowfall_acc(cursor):
+    """Calculate the season's accumulated snowfall so far (Oct 1 - Jun 30, including the day itself). NULL off-season."""
+
+    df = pd.read_sql_query("SELECT rowid, update_date, snowfall FROM obs_sukayu_daily_new ORDER BY update_date", cursor.connection)
+    year = df['update_date'].str[:4].astype(int)
+    month = df['update_date'].str[5:7].astype(int)
+    # Season year: Oct-Dec belong to this year's season, Jan-Jun to last year's, Jul-Sep to none
+    df['season'] = year.where(month >= 10, year - 1).where((month >= 10) | (month <= 6))
+
+    in_season = df['season'].notna()
+    by_season = df[in_season].groupby('season')['snowfall']
+    acc = by_season.transform(lambda s: s.fillna(0).cumsum())
+    # Seasons with no snowfall data at all stay NULL
+    acc = acc.where(by_season.transform('count') > 0)
+    df['snowfall_season_acc_sofar'] = acc.round(1)
+
+    for row in df.itertuples():
+        value = None if pd.isna(row.snowfall_season_acc_sofar) else row.snowfall_season_acc_sofar
+        cursor.execute("UPDATE obs_sukayu_daily_new SET snowfall_season_acc_sofar = ? WHERE rowid = ?", (value, row.rowid))
