@@ -64,11 +64,12 @@ COLOR_DEPTH_LINE = "#C472C9"          # Daily snowdepth line
 COLOR_MAX_DEPTH_MARKER = "#A055A3"    # Max snow depth marker (tick and labels)
 COLOR_DEPTH_BLOCK = '#e6e6e6'       # Snow depth milestone blocks (fill)
 COLOR_DEPTH_BLOCK_EDGE = '#999999'  # Snow depth milestone blocks (borders)
-COLOR_DEPTH_LABEL = '#999999'       # Snow depth milestone date labels
+COLOR_DEPTH_LABEL = "#CCCCCC"       # Snow depth milestone date labels
 # Markers
 COLOR_SNOWFALL_MARKER = '#2778BE'       # First / last snowfall
 COLOR_SNOWFALL_SUBS_MARKER = '#325C81'  # First / last substantial snowfall
 COLOR_FIN_MARKER = COLOR_MAX_DEPTH_MARKER  # Snow depth "fin" date (tick and labels), same as max depth
+COLOR_TOTAL_SNOWFALL = COLOR_MAX_DEPTH_MARKER  # Header: total snowfall, same as max depth
 # Temperature
 COLOR_TEMP_WARM = '#E74C3C'         # Temperature line above 0 °C, +10 °C label
 COLOR_TEMP_COLD = '#2778BE'         # Temperature line below 0 °C, -10 °C label
@@ -83,6 +84,7 @@ COLOR_Y_GRID = '#333333'            # Depth axis grid lines
 # ENSO label colours, same red & blue as the temperature labels
 ENSO_COLORS = {'El Niño': COLOR_TEMP_WARM, 'La Niña': COLOR_TEMP_COLD}
 COLOR_ENSO_NEUTRAL = 'black'
+COLOR_ATTRIBUTION = '#999999'       # JMA source attribution (bottom-left)
 
 # STYLE: LINE WIDTHS (in px at 1x; most uses are scaled with pxd())
 # TODO: Make the seasons band top line consistent across all outputs.
@@ -128,6 +130,11 @@ LAYOUTS = {
         'x_spine': ('data', -200),
     },
 }
+
+# JMA attribution, bottom-left of every render (required by JMA's terms of use)
+ATTRIBUTION_FONT_SIZE = 'xx-small'  # Relative to the base font size
+ATTRIBUTION_BOTTOM_PX = 4           # Gap between the attribution and the bottom edge of the image (px at 1x)
+SEASONS_ONLY_ATTRIBUTION_PX = 28    # Extra band below the seasons-only strip, for the attribution
 # SEASON_BLOCK_HEIGHT = 180  # Increased height for season blocks to accommodate temperature chart
 
 
@@ -337,6 +344,14 @@ def load_winter_data(winter_year, db_path):
 
 
 # ------------------------------------------------------------------------------
+# JMA Attribution
+def draw_attribution(fig, text, x, y):
+    """Bottom-left JMA source citation and processing statement, as JMA's terms of use require."""
+    fig.text(x, y, text, horizontalalignment='left', verticalalignment='bottom',
+             fontsize=ATTRIBUTION_FONT_SIZE, color=COLOR_ATTRIBUTION)
+
+
+# ------------------------------------------------------------------------------
 # Plot Winter Seasons Only
 def plot_seasons_only(winter_year, data, lang='en'):
     """
@@ -356,8 +371,8 @@ def plot_seasons_only(winter_year, data, lang='en'):
     FIXED_WIDTH_PX = 1525  # Fixed graph width in pixels
     SEASON_BLOCK_HEIGHT_PX = 40  # Height of season blocks in pixels
     VERTICAL_PADDING_PX = 20  # Padding above and below blocks
-    FIXED_HEIGHT_PX = SEASON_BLOCK_HEIGHT_PX + VERTICAL_PADDING_PX * 2
-    
+    FIXED_HEIGHT_PX = SEASON_BLOCK_HEIGHT_PX + VERTICAL_PADDING_PX * 2 + SEASONS_ONLY_ATTRIBUTION_PX
+
     # Matplotlib requires inches and DPI
     DPI = 100  # Fixed DPI
     # Convert pixels to inches for matplotlib
@@ -366,7 +381,9 @@ def plot_seasons_only(winter_year, data, lang='en'):
     
     # Create figure with exact size
     fig = plt.figure(figsize=(width_in, height_in), dpi=DPI)
-    ax = fig.add_axes([0, 0, 1, 1])  # Uses full figure area
+    # Strip uses the full width, above the attribution band
+    band = SEASONS_ONLY_ATTRIBUTION_PX / FIXED_HEIGHT_PX
+    ax = fig.add_axes([0, band, 1, 1 - band])
     
     # Date range - must match full graph
     # year = int(winter_year.split('-')[0])
@@ -454,7 +471,9 @@ def plot_seasons_only(winter_year, data, lang='en'):
     # Remove all ticks and labels
     ax.set_xticks([])
     ax.set_yticks([])
-    
+
+    draw_attribution(fig, t['metadata']['attribution'], 8 / FIXED_WIDTH_PX, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
+
     return fig
 
 
@@ -552,12 +571,12 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
             # Start date: 2 days left, 5px up, right aligned
             ax.text(start_date - timedelta(days=2), depth + 5, start_label,
                    horizontalalignment='right', verticalalignment='bottom',
-                   color=COLOR_DEPTH_LABEL, size='small', zorder=base_zorder + 3)
+                   color=COLOR_DEPTH_LABEL, size='x-small', zorder=base_zorder + 3)
             
             # End date: 2 days right, 5px up, left aligned
             ax.text(end_date + timedelta(days=2), depth + 5, end_label,
                    horizontalalignment='left', verticalalignment='bottom',
-                   color=COLOR_DEPTH_LABEL, size='small', zorder=base_zorder + 3)
+                   color=COLOR_DEPTH_LABEL, size='x-small', zorder=base_zorder + 3)
 
             # # DEPRECATED (for now): Label using the reference point       
             # # (needed label_x and block_count, removed when this helper was extracted; see git history)
@@ -1006,11 +1025,13 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     # TITLE & METADATA ---------------------------------------------------------
     # Set up the title
     title = f"{season_names['win']} {winter_year}"
-    ax.set_title(title, fontsize=pxd(16), fontweight='bold', loc='left', pad=pxd(20))
+    title_text = ax.set_title(title, fontsize=pxd(16), fontweight='bold', loc='left', pad=pxd(27.5))
+
+    # Location line, above the title
+    ax.annotate(metadata['location'], xy=(0, 1), xycoords=title_text,
+                xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14))
 
     total_snow = int(data["snowfalls"]["total"]) if data["snowfalls"]["total"] is not None else 0
-
-    metadata_text = f'{metadata["total_snowfall"]}: {total_snow:4d} cm'
 
     # # Add temperature metadata if available
     # if 'daily_data' in data and not data['daily_data'].empty and 'temp_avg_7dcra' in data['daily_data'].columns:
@@ -1024,12 +1045,19 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     #         metadata_text += f'\n{metadata.get("temp_min", "Min Temp")}: {temp_min:.1f}°C'
     #         metadata_text += f'\n{metadata.get("temp_max", "Max Temp")}: {temp_max:.1f}°C'
 
-    metadata_box = ax.text(0, 1, metadata_text,
-            transform=ax.transAxes, verticalalignment='top', fontsize=pxd(14))
-    # Same gap below the metadata as the title's pad above it
-    ax.annotate(enso_label(data['enso'], t), xy=(0, 0), xycoords=metadata_box,
-                xytext=(0, -pxd(20)), textcoords='offset points', va='top', fontsize=pxd(14),
+    # ENSO phase (left) and total snowfall (right), on one line just above the chart
+    ax.annotate(enso_label(data['enso'], t), xy=(0, 1), xycoords='axes fraction',
+                xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14),
                 color=ENSO_COLORS.get(data['enso']['phase'], COLOR_ENSO_NEUTRAL))
+    # Total snowfall: bold value right-aligned, with its label just to the left of it
+    total_value = ax.annotate(f'{total_snow} cm', xy=(1, 1), xycoords='axes fraction',
+                xytext=(-pxd(6), pxd(8)), textcoords='offset points', ha='right', va='bottom',  # 1 em in from the right
+                fontsize=pxd(13), weight='bold', color=COLOR_TOTAL_SNOWFALL)
+    ax.annotate(f'{metadata["total_snowfall"]} ', xy=(0, 0), xycoords=total_value,
+                ha='right', va='bottom', fontsize=pxd(13), color=COLOR_TOTAL_SNOWFALL)
+
+    # JMA attribution, bottom-left, aligned with the chart's left edge
+    draw_attribution(fig, metadata['attribution'], ax.get_position().x0, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
 
     return fig
 

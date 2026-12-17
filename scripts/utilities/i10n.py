@@ -8,9 +8,13 @@ TRANSLATIONS = {
             'sum': 'Summer'
         },
         'metadata': {
+            'location': 'Sukayu, Aomori, JP',
             'total_snowfall': 'Total snowfall',
             'max_snow_depth': 'Max snow depth',
-            'cm': 'cm'
+            'cm': 'cm',
+            # Required by JMA's terms of use: source citation + statement that the data was processed
+            'attribution': 'Source: Japan Meteorological Agency website (https://www.data.jma.go.jp/stats/etrn/index.php?prec_no=31&block_no=1079)\n'
+                           'Created by processing JMA observation data for Sukayu'
         },
         'markers': {
             'fst': '1st snowfall',
@@ -43,9 +47,13 @@ TRANSLATIONS = {
             'sum': '夏'
         },
         'metadata': {
-            'total_snowfall': '総降雪量　',
+            'location': '青森県 酸ヶ湯',
+            'total_snowfall': '総降雪量',
             'max_snow_depth': '最大積雪深',
-            'cm': 'cm'
+            'cm': 'cm',
+            # 気象庁ホームページの利用規約：出典の記載 + 加工したことの記載
+            'attribution': '出典：気象庁ホームページ（https://www.data.jma.go.jp/stats/etrn/index.php?prec_no=31&block_no=1079）\n'
+                           '気象庁「過去の気象データ検索」（酸ヶ湯）を加工して作成'
         },
         'markers': {
             'fst': '初雪',
