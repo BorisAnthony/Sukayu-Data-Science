@@ -25,9 +25,9 @@
     "phase": "El Niño"
   },
   "1954-55": {
-    "code": "WL",
-    "strength": "Weak",
-    "phase": "La Niña"
+    "code": null,
+    "strength": null,
+    "phase": null
   },
   "1955-56": {
     "code": "ML",
@@ -45,9 +45,9 @@
     "phase": "El Niño"
   },
   "1958-59": {
-    "code": null,
-    "strength": null,
-    "phase": null
+    "code": "WE",
+    "strength": "Weak",
+    "phase": "El Niño"
   },
   "1959-60": {
     "code": null,
@@ -140,8 +140,8 @@
     "phase": "El Niño"
   },
   "1977-78": {
-    "code": "WE",
-    "strength": "Weak",
+    "code": "ME",
+    "strength": "Moderate",
     "phase": "El Niño"
   },
   "1978-79": {
@@ -250,8 +250,8 @@
     "phase": "La Niña"
   },
   "1999-00": {
-    "code": "SL",
-    "strength": "Strong",
+    "code": "ML",
+    "strength": "Moderate",
     "phase": "La Niña"
   },
   "2000-01": {
@@ -335,8 +335,8 @@
     "phase": "El Niño"
   },
   "2016-17": {
-    "code": "ML",
-    "strength": "Moderate",
+    "code": "WL",
+    "strength": "Weak",
     "phase": "La Niña"
   },
   "2017-18": {
