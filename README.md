@@ -80,7 +80,7 @@ Uv handles all the requirements and virtual environemnt stuff, as well as provid
 
 Install project requirements:
 ```
-uv add -r requirements.txt
+uv sync
 ```
 
 Then you should be able to run the scripts:
