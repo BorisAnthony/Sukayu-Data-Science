@@ -90,7 +90,7 @@ The scripts are run with [just](https://github.com/casey/just). Install it first
 just run-data
 ```
 This runs two steps, which can also be run on their own:
-- `just fetch-enso` fetches the El Niño / La Niña type of each season from [ENSO Seasons](https://enso.meteos.in/enso-seasons.json) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)). If the site can't be reached, the saved file is kept.
+- `just fetch-enso` fetches the El Niño / La Niña type of each season from [ENSO Seasons](https://enso.meteos.in/enso-seasons.json) into `outputs/enso/enso-seasons.json` (see [ENSO.md](./ENSO.md)). If the site can't be reached, the saved file is kept.
 - `just process-data` builds the extended database and writes the derived data.
 
 2. To generate all plots and videos:

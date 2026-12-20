@@ -42,7 +42,7 @@ Seasons are keyed `YYYY-YY`. `type` and `strength` are `null` for neutral season
 
 ## Development
 
-A simple Python script at `./scripts/Fetch_ENSO/FetchENSO.py`, saves the ENSO Seasons JSON to `./outputs/enso-seasons.json`
+A simple Python script at `./scripts/Fetch_ENSO/FetchENSO.py`, saves the ENSO Seasons JSON to `./outputs/enso/enso-seasons.json`
 
 Run it with:
 ```sh
