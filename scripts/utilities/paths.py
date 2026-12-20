@@ -10,7 +10,7 @@ SCRIPTS_DIR = os.path.abspath(os.path.join(UTILITIES_DIR, os.pardir))
 # Path to project root (one level up from scripts)
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPTS_DIR, os.pardir))
 
-# Root of the database/ and outputs/ folders: data_root in config.toml (absolute, or relative to PROJECT_ROOT), else PROJECT_ROOT
+# Root of the db/ and outputs/ folders: data_root in config.toml (absolute, or relative to PROJECT_ROOT), else PROJECT_ROOT
 DATA_ROOT = PROJECT_ROOT
 CONFIG_PATH = os.path.join(PROJECT_ROOT, "config.toml")
 if os.path.exists(CONFIG_PATH):
