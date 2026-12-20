@@ -1,12 +1,15 @@
 # ! Just Run Data Operations
+
 run-data: fetch-enso process-data
+
+fetch-db:
+    scripts/FetchDB/FetchDB.sh
 
 fetch-enso:
     uv run scripts/Fetch_ENSO/FetchENSO.py
 
 process-data:
     uv run scripts/Process_Data/ProcessData.py
-
 
 # ! Just Run Plot Outputs
 plot-all:
