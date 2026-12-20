@@ -12,8 +12,8 @@ URL = "https://enso.meteos.in/enso-seasons.json"
 OUTPUT_PATH = os.path.join(OUTPUTS_DIR, "enso-seasons.json")
 
 
-def scrape_enso():
-    print("\n\nSCRIPT: SCRAPE ENSO --------------------\n")
+def fetch_enso():
+    print("\n\nSCRIPT: FETCH ENSO --------------------\n")
     try:
         with urllib.request.urlopen(URL, timeout=30) as response:
             body = response.read()
@@ -38,4 +38,4 @@ def scrape_enso():
 
 
 if __name__ == "__main__":
-    scrape_enso()
+    fetch_enso()

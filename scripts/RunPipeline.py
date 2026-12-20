@@ -1,11 +1,11 @@
-from Scrape_ENSO import ScrapeENSO
+from Fetch_ENSO import FetchENSO
 from Process_Data import ProcessData
 # from Generate_Heatmaps import GenerateHeatmaps
 
 def main():
     # Call the main functions of the other scripts
     try:
-        ScrapeENSO.scrape_enso()
+        FetchENSO.fetch_enso()
     except RuntimeError as e:
         print(f"{e}\nENSO - Continuing with the saved ENSO data")
     ProcessData.process_data()
