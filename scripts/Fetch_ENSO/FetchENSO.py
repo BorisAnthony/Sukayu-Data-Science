@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 import urllib.error
 import urllib.request
 
@@ -13,7 +14,7 @@ OUTPUT_PATH = os.path.join(ENSO_DIR, "enso-seasons.json")
 
 
 def fetch_enso():
-    print("\n\nSCRIPT: FETCH ENSO --------------------\n")
+    print(f"\n\n{datetime.now().astimezone().isoformat(timespec='seconds')}\nSCRIPT: FETCH ENSO --------------------\n")
     try:
         with urllib.request.urlopen(URL, timeout=30) as response:
             body = response.read()

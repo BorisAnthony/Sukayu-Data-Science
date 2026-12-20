@@ -1,13 +1,14 @@
 import pandas as pd
 import json
 import shutil
+from datetime import datetime
 
 import os
 import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, DATABASE_SRC_FILE, DATABASE_EXP_FILE, ENSO_DIR, SUKAYU_DIR)
+from paths import (DATABASE_SRC_FILE, DATABASE_EXP_FILE, ENSO_DIR, SUKAYU_DIR)
 from utils import (
     db_connect,
     db_query,
@@ -37,7 +38,7 @@ this_season = get_this_winter_season_info()
 
 def process_data():
 
-    print("\n\nSCRIPT: PROCESS DATA -------------------\n")
+    print(f"\n\n{datetime.now().astimezone().isoformat(timespec='seconds')}\nSCRIPT: PROCESS DATA -------------------\n")
 
     query = """
     SELECT
