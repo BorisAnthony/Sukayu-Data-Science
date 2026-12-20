@@ -196,9 +196,9 @@ def pxd(num):
     return num * PIXEL_DEPTH
 
 def enso_label(enso, t):
-    if not enso['phase']:
+    if not enso['type']:
         return t['enso']['neutral']
-    return t['enso'][enso['strength']] + t['enso'][enso['phase']]
+    return t['enso'][enso['strength']] + t['enso'][enso['type']]
 
 # Add this helper function to the top section
 def adjust_date_range(year):
@@ -333,7 +333,7 @@ def load_winter_data(winter_year, db_path):
     
     enso = {
         'strength': row['enso_strength'],
-        'phase': row['enso_phase']
+        'type': row['enso_type']
     }
 
     # Return the complete data structure with daily data added
@@ -1088,7 +1088,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     # ENSO phase (left) and total snowfall (right), on one line just above the chart
     ax.annotate(enso_label(data['enso'], t), xy=(0, 1), xycoords='axes fraction',
                 xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14),
-                color=ENSO_COLORS.get(data['enso']['phase'], COLOR_ENSO_NEUTRAL))
+                color=ENSO_COLORS.get(data['enso']['type'], COLOR_ENSO_NEUTRAL))
     # Total snowfall: bold value right-aligned, with its label just to the left of it
     total_value = ax.annotate(f'{total_snow} cm', xy=(1, 1), xycoords='axes fraction',
                 xytext=(-pxd(6), pxd(8)), textcoords='offset points', ha='right', va='bottom',  # 1 em in from the right

@@ -98,7 +98,7 @@ To see all Plotting flags:
 uv run scripts/Plot_Graph/PlotGraph.py --help
 ```
 
-3. To fetch the El Niño / La Niña type of each season from [ggweather.com](https://ggweather.com/enso/roni.htm) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)):
+3. To fetch the El Niño / La Niña type of each season from [ENSO Seasons](https://enso.meteos.in/enso-seasons.json) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)):
 ```sh
 uv run scripts/Scrape_ENSO/ScrapeENSO.py
 ```

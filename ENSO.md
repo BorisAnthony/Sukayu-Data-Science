@@ -1,7 +1,6 @@
 # ENSO Tracker
 
-Based on https://ggweather.com/enso/roni.htm
-Copyright © 2026, Golden Gate Weather Services. 
+Data source: [NOAA CPC RONI](https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt), processed and classified into [ENSO Seasons](https://enso.meteos.in/enso-seasons.json).
 
 ## Codes
 
@@ -14,41 +13,28 @@ Copyright © 2026, Golden Gate Weather Services.
 - ML = Moderate La Niña
 - SL = Strong La Niña
 
-### Code Parsing
+## Scraper
 
-Last character: 
-- E = El Niño
-- L = La Niña
-
-Preceeding characters:
-- W = Weak
-- M = Moderate
-- S = Strong
-- VS= Very Strong
-
-For each CodeString, 
-- extract & interpret last character
-- interpret remaining character(s)
-
-## Scraper Pseudo code
-
-1. fetch URI (with a browser `User-Agent`, the site rejects the default Python one with a 406): 
-    `https://ggweather.com/enso/roni.htm`
-2. loop over every `<tr>` on the page
-3. extract text value of second `<td>` (this is the "Season")
-    a) if it is not `YYYY-YYYY`, skip this loop iteration (this skips header and summary rows)
-    b) shorten to `YYYY-YY` (e.g. `1951-1952` → `1951-52`) and use it as the key
-4. extract text value of first `<td>` (this is the "Code")
-    a) if == `&nbsp;` (neutral season), set `code`, `strength` and `phase` to `null`
-    b) otherwise save value to `code` key
-    c) parse value according to above "Code Parsing" and store results to `strength` and `phase` keys
+1. fetch `https://enso.meteos.in/enso-seasons.json`
+2. check it is JSON with a non-empty `seasons` object, otherwise stop and leave the existing file unchanged
+3. save it unchanged
 
 ### Output
 
+Seasons are keyed `YYYY-YY`. `type` and `strength` are `null` for neutral seasons. `values` holds the 3-month RONI values (`null` where not yet available). A season still in progress has `provisional: true` and a `projected` class; `ProcessData.py` uses the projected class for it.
+
 ```json
 {
-  "1950-51": { "code": null, "strength": null, "phase": null },
-  "1951-52": { "code": "WE", "strength": "Weak", "phase": "El Niño" }
+  "meta": { "generated": "2026-12-19T21:26:03-08:00" },
+  "seasons": {
+    "1950-51": { "type": null, "strength": null, "code": null, "values": { "JJA": -0.38, "...": "...", "MJJ": 0.69 } },
+    "2026-27": {
+      "type": "El Niño", "strength": "Strong", "code": "SE",
+      "projected": { "strength": "Very Strong", "code": "VSE" },
+      "provisional": true,
+      "values": { "JJA": 1.36, "...": "...", "MJJ": null }
+    }
+  }
 }
 ```
 
@@ -56,7 +42,7 @@ For each CodeString,
 
 ## Development
 
-A simple Python script at `./scripts/Scrape_ENSO/ScrapeENSO.py`, outputs a JSON object keyed by season to `./outputs/enso-seasons.json`
+A simple Python script at `./scripts/Scrape_ENSO/ScrapeENSO.py`, saves the ENSO Seasons JSON to `./outputs/enso-seasons.json`
 
 Run it with:
 ```sh

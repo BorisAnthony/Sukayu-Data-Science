@@ -80,7 +80,7 @@ def process_data():
 
     # Load the ENSO type of each season, keyed by season label
     with open(os.path.join(OUTPUTS_DIR, 'enso-seasons.json')) as file:
-        enso_seasons = json.load(file)
+        enso_seasons = json.load(file)['seasons']
 
 
 
@@ -333,9 +333,14 @@ def process_data():
         season_label = f"{year}-{next_year_abb}"
         # print(season_label)
 
+        # Provisional seasons show their projected ENSO class
+        enso = enso_seasons.get(season_label, {'code': None, 'strength': None, 'type': None})
+        if enso.get('provisional') and enso.get('projected'):
+            enso = {**enso, **enso['projected']}
+
         # Store the dates in the dictionary
         seasons_data[season_label] = {
-            'enso': enso_seasons.get(season_label, {'code': None, 'strength': None, 'phase': None}),
+            'enso': enso,
             'scandi_season_starts': {
                 # 'strict' : {
                 #     'aut': scandi_start_of_autumn_date,
