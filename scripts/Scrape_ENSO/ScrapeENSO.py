@@ -13,9 +13,11 @@ OUTPUT_PATH = os.path.join(OUTPUTS_DIR, "enso-seasons.json")
 
 
 def scrape_enso():
+    print("\n\nSCRIPT: SCRAPE ENSO --------------------\n")
     try:
         with urllib.request.urlopen(URL, timeout=30) as response:
             body = response.read()
+        print("ENSO - Data fetched")
     except (urllib.error.URLError, TimeoutError) as e:
         raise RuntimeError(f"ENSO - Site not reachable: {URL} ({e}). Existing {OUTPUT_PATH} left unchanged.") from e
 
@@ -32,7 +34,7 @@ def scrape_enso():
     with open(temp_path, "wb") as file:
         file.write(body)
     os.replace(temp_path, OUTPUT_PATH)
-    print(f"Wrote {len(seasons)} seasons to {OUTPUT_PATH}")
+    print(f"JSON - ENSO - File written ({len(seasons)} seasons)")
 
 
 if __name__ == "__main__":
