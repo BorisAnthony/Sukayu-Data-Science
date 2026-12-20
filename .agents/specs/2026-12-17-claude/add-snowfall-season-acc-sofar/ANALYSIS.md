@@ -19,13 +19,13 @@ Each daily row in `obs_sukayu_daily` should carry the season's accumulated snowf
   - `calculate_and_update_rolling_averages` is pandas-based. It reads `rowid` + columns, computes the values, then writes them back row by row with `UPDATE … WHERE rowid = ?`.
 - **`scripts/Process_Data/ProcessData.py`**:
   - copies `…_expanded.sqlite` to `database/dist/…_everything.sqlite`
-  - writes `sukayu_winters_data`
+  - writes `sukayu_winters`
   - computes the season total `snowfalls_total` as `df_full_season['snowfall'].sum()`, over `df_get_timespan_data(start_month=10, end_month=7)`
 - **Date format**: `update_date` is TEXT, e.g. `1976-06-03T23:59:59+09:00`. Data runs from 1976-06-03 to 2026-12-16, 18,360 rows.
 
 ## Problem Statement
 
-No per-day season-to-date snowfall exists. Only the season total (`sukayu_winters_data.snowfalls_total`) and the raw daily `snowfall` exist.
+No per-day season-to-date snowfall exists. Only the season total (`sukayu_winters.snowfalls_total`) and the raw daily `snowfall` exist.
 
 ## Constraints
 
@@ -51,7 +51,7 @@ No per-day season-to-date snowfall exists. Only the season total (`sukayu_winter
 - pandas `.sum()` skips NULLs, so `snowfalls_total` already treats NULL as 0. For all-NULL seasons, `snowfalls_total` is 0.0.
 
 ### Partial first season
-- 1976-06-03 to 06-30 falls in season 1975-76, which has no `sukayu_winters_data` row. Those days are all NULL, so they get NULL.
+- 1976-06-03 to 06-30 falls in season 1975-76, which has no `sukayu_winters` row. Those days are all NULL, so they get NULL.
 
 ### Downstream readers
 - `ProcessData` and `GenerateHeatmaps` select named columns, not `SELECT *`, so neither is affected.

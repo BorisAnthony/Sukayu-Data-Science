@@ -250,7 +250,7 @@ def load_winter_data(winter_year, db_path):
         return None
     
     # Query for the specified winter year
-    query = f"SELECT * FROM sukayu_winters_data WHERE season = '{winter_year}'"
+    query = f"SELECT * FROM sukayu_winters WHERE season = '{winter_year}'"
     result = db_query(query, conn)
     
     # If no data found, return None
@@ -1115,7 +1115,7 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
         print("Failed to connect to database")
         return
     
-    query = "SELECT season FROM sukayu_winters_data ORDER BY season"
+    query = "SELECT season FROM sukayu_winters ORDER BY season"
     results = db_query(query, conn)
     conn.close()
     

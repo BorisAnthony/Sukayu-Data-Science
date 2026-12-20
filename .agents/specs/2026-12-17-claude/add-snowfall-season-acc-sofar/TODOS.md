@@ -20,7 +20,7 @@
 ## Phase 3 — Verify
 
 - [x] Run `uv run scripts/RunPipeline.py`
-- [x] Check that for every season with data, the value on the last in-season day equals `sukayu_winters_data.snowfalls_total`
+- [x] Check that for every season with data, the value on the last in-season day equals `sukayu_winters.snowfalls_total`
 - [x] Check that Jul 1 – Sep 30 rows are NULL, and 1976-77 to 1978-79 are NULL throughout
 - [x] Spot-check that raw columns (`snowfall`, `snowdepth`, `sunshine`) match the source DB for a few dates, to rule out column misalignment
 - [x] Check that `typeof(snowfall_season_acc_sofar)` is only `real` or `null`

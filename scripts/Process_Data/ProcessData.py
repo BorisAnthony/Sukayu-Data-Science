@@ -440,7 +440,7 @@ def process_data():
 
 
     # Write the dates to a JSON file
-    output_json_path = os.path.join(DERIVED_DIR, 'Sukayu-Winters-Data.json')
+    output_json_path = os.path.join(DERIVED_DIR, 'sukayu-winters.json')
     os.makedirs(DERIVED_DIR, exist_ok=True)
     with open(output_json_path, 'w') as file:
         json.dump(seasons_data, file)
@@ -459,12 +459,12 @@ def process_data():
 
 
     # Write the DataFrame to a CSV file and zip it
-    write_and_zip_csv(data=df_seasons_data, filename='Sukayu-Winters-Data', output_path=DERIVED_DIR, label='DATA -', include_file_path=cl_path)
+    write_and_zip_csv(data=df_seasons_data, filename='sukayu-winters', output_path=DERIVED_DIR, label='DATA -', include_file_path=cl_path)
 
 
 
     # Write the DataFrame to an SQLite table
-    df_write_to_sqlite(df_seasons_data, 'sukayu_winters_data', conn)
+    df_write_to_sqlite(df_seasons_data, 'sukayu_winters', conn)
 
 
 

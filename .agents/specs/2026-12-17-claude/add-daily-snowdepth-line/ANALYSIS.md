@@ -10,7 +10,7 @@ All plotting lives in `scripts/Plot_Graph/PlotGraph.py`.
 
 ### Data loading: `load_winter_data()` (line 141)
 
-- Reads the season's row from `sukayu_winters_data`.
+- Reads the season's row from `sukayu_winters`.
 - Queries daily data (lines 175-181):
   `SELECT update_date, snowfall, snowdepth, temp_avg_7dcra FROM obs_sukayu_daily WHERE update_date BETWEEN '{start_year}-09-01' AND '{end_year}-06-30' ORDER BY update_date`
 - Converts `update_date` to datetime (line 193) and stores the frame in `data['daily_data']`.
