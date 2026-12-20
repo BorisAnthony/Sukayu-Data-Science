@@ -3,10 +3,13 @@ name = "sukayu-data-science"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = "==3.15.3"
 dependencies = [
     "matplotlib",
     "pandas",
     "pytz",
     "seaborn",
 ]
+
+[tool.uv]
+python-preference = "only-managed"
