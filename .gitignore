@@ -4,4 +4,5 @@ venv/
 .venv/
 pyvenv.cfg
 __pycache__/
-database/
+db/
+config.toml
