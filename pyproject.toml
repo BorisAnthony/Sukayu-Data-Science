@@ -8,7 +8,6 @@ dependencies = [
     "matplotlib",
     "pandas",
     "pytz",
-    "seaborn",
 ]
 
 [tool.uv]
