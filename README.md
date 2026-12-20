@@ -107,11 +107,11 @@ uv run scripts/Plot_Graph/PlotGraph.py --help
 
 By default the scripts read from `db/` and write to `outputs/` in the project folder. To keep them somewhere else (for example on a server):
 
-1. Copy the sample: `cp config.toml.sample config.toml`
+1. Copy the sample: `cp scripts/config.toml.sample scripts/config.toml`
 2. Set `data_root` to the folder that holds `db/` and `outputs/`. Use an absolute path, or one relative to the project folder.
 3. Make sure that folder has `db/sukayu_historical_obs_daily.sqlite` and the `outputs/derived/`, `outputs/jma/` and `outputs/figures/` folders.
 
-`config.toml` is ignored by git, so each machine keeps its own.
+`scripts/config.toml` is ignored by git, so each machine keeps its own.
 
 ## Troubleshooting
 
