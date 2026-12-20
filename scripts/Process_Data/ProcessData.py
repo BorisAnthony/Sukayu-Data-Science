@@ -469,23 +469,6 @@ def process_data():
 
 
     # __________________________________________________________________________
-    # MARK: DB Dump to Zipped CSV
-    # Dump a CSV export of the whole dataset
-    # Query the data
-    dump_query = "SELECT * FROM obs_sukayu_daily"
-    df_dump = db_query(dump_query, conn)
-    if df_dump.empty:
-        conn.close()
-        return
-    output_path_jma = os.path.join(OUTPUTS_DIR, 'jma')
-    # Write the data to a tab-delimited CSV file and zip it
-    write_and_zip_csv(data=df_dump, filename='sukayu_historical_obs_daily', output_path=output_path_jma, label='DB -', include_file_path=cl_path)
-
-    # --------------------------------------------------------------------------
-
-
-
-    # __________________________________________________________________________
     # MARK: DB Cleanup
     # Run an integrity check
     db_pragma_integrity_check(cursor)
