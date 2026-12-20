@@ -6,3 +6,6 @@ pyvenv.cfg
 __pycache__/
 db/
 config.toml
+
+config.toml.hap
+.rsyncignore
