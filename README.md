@@ -2,13 +2,13 @@
 
 # Sukayu Seasonal Weather Observations Analysis
 
-This project analyses various databases of historical weather observation data from the [JMA (Japan Meteorological Agency)](https://www.jma.go.jp/jma/indexe.html) station at [Sukayu Onsen, Aomori, Japan](https://www.jma.go.jp/bosai/amedas/#area_type=offices&area_code=020000&amdno=31482&format=table1h&lang=en&elems=53600).
+This project analyses historical weather observation data from the [JMA (Japan Meteorological Agency)](https://www.jma.go.jp/jma/indexe.html) station at [Sukayu Onsen, Aomori, Japan](https://www.jma.go.jp/bosai/amedas/#area_type=offices&area_code=020000&amdno=31482&format=table1h&lang=en&elems=53600).
 
-As one of the oldest official weather stations in Japan, and also at the foot of the Hakkōda Mountains, known to be one of the *snowiest places in the country*, we hope to glean some trends in the **effects of climate change on the area's winter mountain sport seasons**.
+As one of the oldest official weather stations in Japan, and also at the foot of the Hakkōda Mountains, known to be one of the *snowiest places in the country*, we hope to glean some trends in the **effects of climate change on the area's winter mountain seasons**.
 
 ---
 
-# What are some of the data in<br>”[Sukayu Winters Data](./outputs/derived/Sukayu-Winters-Data.json)"
+# What are some of the data in<br>”[Sukayu Winters Data](./outputs/sukayu-winters/sukayu-winters.json)"
 
 ## "Scandi Seasons"
 
@@ -32,22 +32,22 @@ We calculate 2 versions, one based on the daily mean temperature for 7 days, so:
 
 ## Snowfalls
 
-- First and last snowfalls are simply the first time in the last quarter of a year, and the last day in the first quarter of the following year, when a snowfall greater than 0 cm was reported.
+- "First and Last Snowfall" are simply the first time in the last quarter of a year, and the last day in the first quarter of the following year, when a snowfall greater than 0 cm was reported.
 
-- “First and Last of Substance” are similar to the "Scandi Seasons", where we look for the **first and last time 3 days in a row of at least 5.0 cm snowfall** were recorded that season.
+- “First and Last Substantial Snowfall” are the **first and last occurence 3 consecutive days of 5+ cm snowfall** that season.
 
-- “Season Total” is the sum of the seasons’ daily reported snowfall. (*Note that this is different from snow depth. Snow compacts and melts, after all.*)
+- “Total Snowfall” is the sum of the seasons’ daily reported snowfall. (*Note that this is different from snow depth. Snow compacts and melts, after all.*)
 
 - “Days over N” gives a count of how many days (each) had snowfall reported over increments of 10 cm thresholds.
 
 
 ## Snow depths
 
-- “Maximum depth” is the maximum reported snow depth that season.
+- “Maximum Snow Depth” is the maximum reported snow depth that season.
 
-- Dates of each instance when the snow depth was first reported to surpass multiples of 100 cm depths.
+- Dates of each instance when the snow depth was first reported to surpass multiples of 50 cm depths.
 
-- “Fin” is date of the sad day after the last reported snow depth of the season. 
+- “Snow Depth 0 (zero)” is the last day in the season with a snow depth of 0 (zero) cm.
 
 
 ## Temps
@@ -57,13 +57,6 @@ We find or calculate the seasonal minima, maxima and averages (means) of the rep
 
 ## Winds
 We find or calculate the seasonal minima, maxima and averages (means) of the daily amplitude between the average and gusting wind speeds (*which we calculate ourselves*).
-
-
----
-
-# Some things to notice
-
-- In local media, the first snowfall visible on the mountains is often reported (*and we include similar “first reported snowfall” in our analysis*). However, the “**first snowfall of substance**”—which we define for our purposes as “the first time in a season when it snows at least 5 cm, at least 3 days in a row”—is much more significant and indicative of the start (*and end, in reverse*) of a snow season.
 
 
 ---
