@@ -10,7 +10,7 @@ import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (DATABASE_PATH, FIGURES_DIR)
+from paths import (DATABASE_EXP_FILE, FIGURES_DIR)
 from utils import (db_connect, db_query, is_after_month_day)
 from i10n import (TRANSLATIONS)
 
@@ -18,10 +18,9 @@ from i10n import (TRANSLATIONS)
 # print (PROJECT_ROOT)
 # print (SCRIPTS_DIR)
 # print (UTILITIES_DIR)
-# print (OUTPUTS_DIR)
 # print (FIGURES_DIR)
-# print (DATABASE_DIR)
 # print (DATABASE_PATH)
+# print (DATABASE_EXP_FILE)
 # sys.exit()
 
 # ==============================================================================
@@ -155,7 +154,7 @@ def parse_arguments():
     # Basic options
     parser.add_argument('--output-dir', dest='output_dir', type=str, default=FIGURES_DIR,
                         help='Directory to save the output images (default: "../outputs/figures")')
-    parser.add_argument('--db-path', dest='db_path', type=str, default=DATABASE_PATH,
+    parser.add_argument('--db-path', dest='db_path', type=str, default=DATABASE_EXP_FILE,
                         help='Path to the SQLite database file')
     
     # Language options

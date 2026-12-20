@@ -7,7 +7,7 @@ import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, DATABASE_SRC_PATH, DATABASE_PATH, OUTPUTS_DIR, ENSO_DIR, DERIVED_DIR)
+from paths import (PROJECT_ROOT, DATABASE_SRC_FILE, DATABASE_EXP_FILE, ENSO_DIR, SUKAYU_DIR)
 from utils import (
     db_connect,
     db_query,
@@ -19,7 +19,6 @@ from utils import (
     df_find_in,
     dict_flatten_seasons_data,
     df_write_to_sqlite,
-    write_and_zip_csv,
     calculate_stats,
     jst,
     get_this_winter_season_info
@@ -40,9 +39,6 @@ def process_data():
 
     print("\n\nSCRIPT: PROCESS DATA -------------------\n")
 
-    cl_path     = os.path.join(PROJECT_ROOT, 'Citation_and_License.md')
-
-    # query = "SELECT update_date, temp_avg, temp_hgh, temp_low, temp_amp, snowfall, snowdepth, wind_speed_amp FROM obs_sukayu_daily"
     query = """
     SELECT
         strftime("%Y", update_date) as year,
@@ -56,10 +52,10 @@ def process_data():
 
 
     # Make a working copy of the database
-    shutil.copyfile(DATABASE_SRC_PATH, DATABASE_PATH)
+    shutil.copyfile(DATABASE_SRC_FILE, DATABASE_EXP_FILE)
 
     # Connect to the SQLite database
-    conn = db_connect(DATABASE_PATH)
+    conn = db_connect(DATABASE_EXP_FILE)
     print("DB   - Connection established")
 
     # Create a cursor object
@@ -440,8 +436,8 @@ def process_data():
 
 
     # Write the dates to a JSON file
-    output_json_path = os.path.join(DERIVED_DIR, 'sukayu-winters.json')
-    os.makedirs(DERIVED_DIR, exist_ok=True)
+    output_json_path = os.path.join(SUKAYU_DIR, 'sukayu-winters.json')
+    os.makedirs(SUKAYU_DIR, exist_ok=True)
     with open(output_json_path, 'w') as file:
         json.dump(seasons_data, file)
         print(f"JSON - DATA - File written")
@@ -455,12 +451,6 @@ def process_data():
 
     # Convert the flattened list of dictionaries to a DataFrame
     df_seasons_data = pd.DataFrame(flattened_data)
-
-
-
-    # Write the DataFrame to a CSV file and zip it
-    write_and_zip_csv(data=df_seasons_data, filename='sukayu-winters', output_path=DERIVED_DIR, label='DATA -', include_file_path=cl_path)
-
 
 
     # Write the DataFrame to an SQLite table

@@ -1,5 +1,17 @@
-# Copy to config.toml and edit. Leave config.toml out to use the project folder.
+# Copy to scripts/config.toml and edit. Required: the scripts stop without it.
+# Every key must be set.
 
-# Folder that holds db/ and outputs/.
+# Folder that holds the database and output folders.
 # Absolute, or relative to the project folder.
-data_root = "/srv/sukayu"
+data_root_path = "/srv/sukayu"
+
+# Database folder (inside data_root_path) and its files
+database_dir      = "db"
+database_src_file = "sukayu_historical_obs_daily.sqlite"
+database_exp_file = "sukayu_historical_obs_daily_expanded.sqlite"
+
+# Output folder (inside data_root_path) and its subfolders
+output_dir  = "outputs"
+enso_dir    = "enso"
+sukayu_dir  = "sukayu-winters"
+figures_dir = "figures"
