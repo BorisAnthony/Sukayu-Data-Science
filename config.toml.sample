@@ -1,0 +1,5 @@
+# Copy to config.toml and edit. Leave config.toml out to use the project folder.
+
+# Folder that holds db/ and outputs/.
+# Absolute, or relative to the project folder.
+data_root = "/srv/sukayu"
