@@ -122,9 +122,10 @@ def calculate_and_update_rolling_averages(cursor):
     # Load data into a DataFrame
     df = pd.read_sql_query("SELECT rowid, update_date, temp_avg, temp_hgh, temp_low FROM obs_sukayu_daily_new", cursor.connection)    
     # Calculate centered rolling Averages with a window of 7 days and min_periods set to 1
-    df['temp_avg_7dcra'] = round(df['temp_avg'].rolling(window=7, center=True, min_periods=1).mean(), 1)
-    df['temp_hgh_7dcra'] = round(df['temp_hgh'].rolling(window=7, center=True, min_periods=1).mean(), 1)
-    df['temp_low_7dcra'] = round(df['temp_low'].rolling(window=7, center=True, min_periods=1).mean(), 1)
+    # + 0.0 turns -0.0 into 0.0 (SQLite 3.55+ keeps the sign)
+    df['temp_avg_7dcra'] = round(df['temp_avg'].rolling(window=7, center=True, min_periods=1).mean(), 1) + 0.0
+    df['temp_hgh_7dcra'] = round(df['temp_hgh'].rolling(window=7, center=True, min_periods=1).mean(), 1) + 0.0
+    df['temp_low_7dcra'] = round(df['temp_low'].rolling(window=7, center=True, min_periods=1).mean(), 1) + 0.0
     # Calculate centered rolling Standard Deviations with a window of 7 days and min_periods set to 1
     df['temp_avg_7dcra_std'] = round(df['temp_avg'].rolling(window=7, center=True, min_periods=1).std(), 2)
     df['temp_hgh_7dcra_std'] = round(df['temp_hgh'].rolling(window=7, center=True, min_periods=1).std(), 2)
