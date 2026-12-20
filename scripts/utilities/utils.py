@@ -256,6 +256,7 @@ def write_and_zip_csv(data, filename, output_path, include_file_path=None, label
     """
     # Write the data to a tab-delimited CSV file
     output_csv_path = os.path.join(output_path, f'{filename}.csv')
+    os.makedirs(output_path, exist_ok=True)
     data.to_csv(output_csv_path, sep=sep, index=index)
     print(f"CSV  - {label} File written")
 

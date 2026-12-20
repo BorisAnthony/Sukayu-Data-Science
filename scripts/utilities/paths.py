@@ -23,5 +23,6 @@ DATABASE_SRC_PATH = os.path.join(DATABASE_DIR, "sukayu_historical_obs_daily.sqli
 DATABASE_PATH     = os.path.join(DATABASE_DIR, "sukayu_historical_obs_daily_expanded.sqlite")
 
 OUTPUTS_DIR = os.path.join(DATA_ROOT, "outputs")
-FIGURES_DIR = os.path.join(OUTPUTS_DIR,           "figures")
-DERIVED_DIR = os.path.join(OUTPUTS_DIR,           "derived")
+ENSO_DIR    = os.path.join(OUTPUTS_DIR,       "enso")
+FIGURES_DIR = os.path.join(OUTPUTS_DIR,       "figures")
+DERIVED_DIR = os.path.join(OUTPUTS_DIR,       "derived")

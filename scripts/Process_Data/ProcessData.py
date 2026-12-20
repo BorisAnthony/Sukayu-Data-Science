@@ -7,7 +7,7 @@ import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, DATABASE_SRC_PATH, DATABASE_PATH, OUTPUTS_DIR, DERIVED_DIR)
+from paths import (PROJECT_ROOT, DATABASE_SRC_PATH, DATABASE_PATH, OUTPUTS_DIR, ENSO_DIR, DERIVED_DIR)
 from utils import (
     db_connect,
     db_query,
@@ -108,7 +108,7 @@ def process_data():
     seasons_data = {}
 
     # Load the ENSO type of each season, keyed by season label
-    with open(os.path.join(OUTPUTS_DIR, 'enso-seasons.json')) as file:
+    with open(os.path.join(ENSO_DIR, 'enso-seasons.json')) as file:
         enso_seasons = json.load(file)['seasons']
 
 
@@ -441,6 +441,7 @@ def process_data():
 
     # Write the dates to a JSON file
     output_json_path = os.path.join(DERIVED_DIR, 'Sukayu-Winters-Data.json')
+    os.makedirs(DERIVED_DIR, exist_ok=True)
     with open(output_json_path, 'w') as file:
         json.dump(seasons_data, file)
         print(f"JSON - DATA - File written")
