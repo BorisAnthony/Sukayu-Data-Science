@@ -1,6 +1,14 @@
-run-pipeline:
-    uv run scripts/RunPipeline.py
+# ! Just Run Data Operations
+run-data: fetch-enso process-data
 
+fetch-enso:
+    uv run scripts/Fetch_ENSO/FetchENSO.py
+
+process-data:
+    uv run scripts/Process_Data/ProcessData.py
+
+
+# ! Just Run Plot Outputs
 plot-all:
     uv run scripts/Plot_Graph/PlotGraph.py --full --no-temps --seasons-only --video
 
