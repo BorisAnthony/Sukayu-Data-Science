@@ -8,7 +8,7 @@ As one of the oldest official weather stations in Japan, and also at the foot of
 
 ---
 
-# What are some of the data in<br>”[Sukayu Winters Data](./outputs/Sukayu-Winters-Data.json)"
+# What are some of the data in<br>”[Sukayu Winters Data](./outputs/derived/Sukayu-Winters-Data.json)"
 
 ## "Scandi Seasons"
 
@@ -83,24 +83,24 @@ Install project requirements:
 uv sync
 ```
 
-Then you should be able to run the scripts:
-1. To process the source database and generate the extended data set we work with:
+The scripts are run with [just](https://github.com/casey/just). Install it first. Run `just --list` to see all recipes.
+
+1. To fetch the ENSO data and process the source database into the extended data set we work with:
 ```sh
-uv run scripts/RunPipeline.py
+just run-data
 ```
+This runs two steps, which can also be run on their own:
+- `just fetch-enso` fetches the El Niño / La Niña type of each season from [ENSO Seasons](https://enso.meteos.in/enso-seasons.json) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)). If the site can't be reached, the saved file is kept.
+- `just process-data` builds the extended database and writes the derived data.
+
 2. To generate all plots and videos:
 ```sh
-uv run scripts/Plot_Graph/PlotGraph.py --full --no-temps --seasons-only --video 
+just plot-all
 ```
 
 To see all Plotting flags:
 ```sh
 uv run scripts/Plot_Graph/PlotGraph.py --help
-```
-
-3. To fetch the El Niño / La Niña type of each season from [ENSO Seasons](https://enso.meteos.in/enso-seasons.json) into `outputs/enso-seasons.json` (see [ENSO.md](./ENSO.md)):
-```sh
-uv run scripts/Scrape_ENSO/ScrapeENSO.py
 ```
 
 ## Configuration

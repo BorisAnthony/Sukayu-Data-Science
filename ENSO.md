@@ -13,10 +13,10 @@ Data source: [NOAA CPC RONI](https://www.cpc.ncep.noaa.gov/data/indices/RONI.asc
 - ML = Moderate La Niña
 - SL = Strong La Niña
 
-## Scraper
+## Fetcher
 
 1. fetch `https://enso.meteos.in/enso-seasons.json`
-2. check it is JSON with a non-empty `seasons` object, otherwise stop and leave the existing file unchanged
+2. check it is JSON with a non-empty `seasons` object, otherwise print why, leave the existing file unchanged and exit normally (so `just run-data` still processes the data)
 3. save it unchanged
 
 ### Output
@@ -42,11 +42,11 @@ Seasons are keyed `YYYY-YY`. `type` and `strength` are `null` for neutral season
 
 ## Development
 
-A simple Python script at `./scripts/Scrape_ENSO/ScrapeENSO.py`, saves the ENSO Seasons JSON to `./outputs/enso-seasons.json`
+A simple Python script at `./scripts/Fetch_ENSO/FetchENSO.py`, saves the ENSO Seasons JSON to `./outputs/enso-seasons.json`
 
 Run it with:
 ```sh
-uv run scripts/Scrape_ENSO/ScrapeENSO.py
+just fetch-enso
 ```
 
 ---
