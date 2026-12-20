@@ -7,7 +7,7 @@ import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, DATABASE_DIR, DATABASE_PATH, OUTPUTS_DIR, DERIVED_DIR)
+from paths import (PROJECT_ROOT, DATABASE_SRC_PATH, DATABASE_PATH, OUTPUTS_DIR, DERIVED_DIR)
 from utils import (
     db_connect,
     db_query,
@@ -24,6 +24,13 @@ from utils import (
     jst,
     get_this_winter_season_info
 )
+from database_ops import (
+    create_new_table,
+    copy_data_to_new_table,
+    update_rows,
+    calculate_and_update_rolling_averages,
+    calculate_and_update_season_snowfall_acc
+)
 
 
 # Get the start and end dates of THIS season
@@ -31,15 +38,7 @@ this_season = get_this_winter_season_info()
 
 def process_data():
 
-
     print("\n\nSCRIPT: PROCESS DATA -------------------\n")
-
-    # Define paths relative to the script's directory
-    src_db_path  = os.path.join(DATABASE_DIR, 'src/sukayu_historical_obs_daily_expanded.sqlite')
-    dest_db_path = DATABASE_PATH
-
-    # Make a working copy of the database
-    shutil.copyfile(src_db_path, dest_db_path)
 
     cl_path     = os.path.join(PROJECT_ROOT, 'Citation_and_License.md')
 
@@ -56,12 +55,43 @@ def process_data():
 
 
 
+    # Make a working copy of the database
+    shutil.copyfile(DATABASE_SRC_PATH, DATABASE_PATH)
+
     # Connect to the SQLite database
-    conn = db_connect(dest_db_path)
+    conn = db_connect(DATABASE_PATH)
     print("DB   - Connection established")
 
     # Create a cursor object
     cursor = conn.cursor()
+
+
+
+    # __________________________________________________________________________
+    # MARK: DB Expand
+    # Create the new table with the desired column order
+    create_new_table(cursor)
+
+    # Copy data from the old table to the new table
+    copy_data_to_new_table(cursor)
+
+    # Loop through the new table and update rows
+    update_rows(cursor)
+
+    # Calculate and update 7-day centered rolling averages
+    calculate_and_update_rolling_averages(cursor)
+
+    # Calculate and update the season's accumulated snowfall so far
+    calculate_and_update_season_snowfall_acc(cursor)
+
+    # Drop the old table
+    cursor.execute("DROP TABLE obs_sukayu_daily")
+
+    # Rename the new table to the old table's name
+    cursor.execute("ALTER TABLE obs_sukayu_daily_new RENAME TO obs_sukayu_daily")
+    print("DB   - Expanded")
+
+    # --------------------------------------------------------------------------
 
     # Query the data
     df = db_query(query, conn)

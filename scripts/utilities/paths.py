@@ -1,4 +1,5 @@
 import os
+import tomllib
 
 # Absolute path to the utilities directory
 UTILITIES_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -9,10 +10,18 @@ SCRIPTS_DIR = os.path.abspath(os.path.join(UTILITIES_DIR, os.pardir))
 # Path to project root (one level up from scripts)
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPTS_DIR, os.pardir))
 
-# Define all other paths relative to PROJECT_ROOT
-DATABASE_DIR = os.path.join(PROJECT_ROOT, "database")
-DATABASE_PATH = os.path.join(DATABASE_DIR,           "dist/sukayu_historical_obs_daily_everything.sqlite")
+# Root of the database/ and outputs/ folders: data_root in config.toml (absolute, or relative to PROJECT_ROOT), else PROJECT_ROOT
+DATA_ROOT = PROJECT_ROOT
+CONFIG_PATH = os.path.join(PROJECT_ROOT, "config.toml")
+if os.path.exists(CONFIG_PATH):
+    with open(CONFIG_PATH, "rb") as f:
+        DATA_ROOT = os.path.normpath(os.path.join(PROJECT_ROOT, os.path.expanduser(tomllib.load(f).get("data_root", "."))))
 
-OUTPUTS_DIR = os.path.join(PROJECT_ROOT, "outputs")
+# Define all other paths relative to DATA_ROOT
+DATABASE_DIR  = os.path.join(DATA_ROOT, "db")
+DATABASE_SRC_PATH = os.path.join(DATABASE_DIR, "sukayu_historical_obs_daily.sqlite")
+DATABASE_PATH     = os.path.join(DATABASE_DIR, "sukayu_historical_obs_daily_expanded.sqlite")
+
+OUTPUTS_DIR = os.path.join(DATA_ROOT, "outputs")
 FIGURES_DIR = os.path.join(OUTPUTS_DIR,           "figures")
 DERIVED_DIR = os.path.join(OUTPUTS_DIR,           "derived")
