@@ -38,4 +38,7 @@ def fetch_enso():
 
 
 if __name__ == "__main__":
-    fetch_enso()
+    try:
+        fetch_enso()
+    except RuntimeError as e:
+        print(f"{e}\nENSO - Continuing with the saved ENSO data")
