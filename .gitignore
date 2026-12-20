@@ -1,6 +1,7 @@
 .DS_Store
 _dev/
 venv/
+.venv/
 pyvenv.cfg
 __pycache__/
 database/
