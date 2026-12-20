@@ -1,10 +1,8 @@
 import argparse
-import subprocess
 from datetime import datetime, timedelta
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 from matplotlib import transforms
-import json
 import pandas as pd
 
 import os
@@ -12,8 +10,8 @@ import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, SCRIPTS_DIR, UTILITIES_DIR, DATABASE_DIR, DATABASE_PATH, OUTPUTS_DIR, FIGURES_DIR, DERIVED_DIR)
-from utils import (db_connect, db_query, df_convert_to_datetime, df_get_timespan_data, df_find_in, jst, is_after_month_day)
+from paths import (DATABASE_PATH, FIGURES_DIR)
+from utils import (db_connect, db_query, is_after_month_day)
 from i10n import (TRANSLATIONS)
 
 # # Debug Print

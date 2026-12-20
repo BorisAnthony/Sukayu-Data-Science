@@ -1,14 +1,13 @@
 import pandas as pd
 import json
 import shutil
-from datetime import datetime, timedelta
 
 import os
 import sys
 # ../../utilities
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "utilities"))
 # Import modules in scripts/utilities/
-from paths import (PROJECT_ROOT, SCRIPTS_DIR, UTILITIES_DIR, DATABASE_DIR, DATABASE_PATH, OUTPUTS_DIR, FIGURES_DIR, DERIVED_DIR)
+from paths import (PROJECT_ROOT, DATABASE_DIR, DATABASE_PATH, OUTPUTS_DIR, DERIVED_DIR)
 from utils import (
     db_connect,
     db_query,
