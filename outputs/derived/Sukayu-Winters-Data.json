@@ -1,9 +1,23 @@
 {
   "1976-77": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.7,
+        "ASO": 0.9,
+        "SON": 1.0,
+        "OND": 1.1,
+        "NDJ": 1.1,
+        "DJF": 1.0,
+        "JFM": 0.9,
+        "FMA": 0.5,
+        "MAM": 0.3,
+        "AMJ": 0.3,
+        "MJJ": 0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -92,9 +106,23 @@
   },
   "1977-78": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.5,
+        "ASO": 0.6,
+        "SON": 0.9,
+        "OND": 1.1,
+        "NDJ": 1.1,
+        "DJF": 1.0,
+        "JFM": 0.7,
+        "FMA": 0.3,
+        "MAM": -0.1,
+        "AMJ": -0.3,
+        "MJJ": -0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -183,9 +211,23 @@
   },
   "1978-79": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.3,
+        "JAS": -0.3,
+        "ASO": -0.3,
+        "SON": -0.1,
+        "OND": 0.2,
+        "NDJ": 0.3,
+        "DJF": 0.4,
+        "JFM": 0.3,
+        "FMA": 0.3,
+        "MAM": 0.2,
+        "AMJ": 0.1,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -274,9 +316,23 @@
   },
   "1979-80": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": 0.0,
+        "JAS": 0.3,
+        "ASO": 0.4,
+        "SON": 0.5,
+        "OND": 0.5,
+        "NDJ": 0.6,
+        "DJF": 0.7,
+        "JFM": 0.5,
+        "FMA": 0.3,
+        "MAM": 0.1,
+        "AMJ": 0.3,
+        "MJJ": 0.3
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -365,9 +421,23 @@
   },
   "1980-81": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.1,
+        "JAS": -0.1,
+        "ASO": -0.2,
+        "SON": -0.1,
+        "OND": 0.1,
+        "NDJ": 0.1,
+        "DJF": 0.0,
+        "JFM": -0.2,
+        "FMA": -0.3,
+        "MAM": -0.2,
+        "AMJ": -0.3,
+        "MJJ": -0.3
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -456,9 +526,23 @@
   },
   "1981-82": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.2,
+        "JAS": -0.2,
+        "ASO": 0.0,
+        "SON": -0.2,
+        "OND": -0.2,
+        "NDJ": -0.1,
+        "DJF": 0.1,
+        "JFM": 0.2,
+        "FMA": 0.2,
+        "MAM": 0.5,
+        "AMJ": 0.7,
+        "MJJ": 0.8
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -547,9 +631,23 @@
   },
   "1982-83": {
     "enso": {
-      "code": "VSE",
+      "type": "El Ni\u00f1o",
       "strength": "Very Strong",
-      "phase": "El Ni\u00f1o"
+      "code": "VSE",
+      "values": {
+        "JJA": 0.9,
+        "JAS": 1.1,
+        "ASO": 1.6,
+        "SON": 2.0,
+        "OND": 2.2,
+        "NDJ": 2.4,
+        "DJF": 2.4,
+        "JFM": 2.2,
+        "FMA": 1.7,
+        "MAM": 1.3,
+        "AMJ": 0.9,
+        "MJJ": 0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -638,9 +736,23 @@
   },
   "1983-84": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": 0.0,
+        "JAS": -0.2,
+        "ASO": -0.6,
+        "SON": -0.9,
+        "OND": -1.1,
+        "NDJ": -1.0,
+        "DJF": -0.6,
+        "JFM": -0.5,
+        "FMA": -0.4,
+        "MAM": -0.6,
+        "AMJ": -0.6,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -729,9 +841,23 @@
   },
   "1984-85": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.3,
+        "JAS": -0.2,
+        "ASO": -0.3,
+        "SON": -0.6,
+        "OND": -0.9,
+        "NDJ": -0.9,
+        "DJF": -0.8,
+        "JFM": -0.7,
+        "FMA": -0.7,
+        "MAM": -0.8,
+        "AMJ": -0.8,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -820,9 +946,23 @@
   },
   "1985-86": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.3,
+        "JAS": -0.2,
+        "ASO": -0.2,
+        "SON": -0.2,
+        "OND": -0.1,
+        "NDJ": -0.2,
+        "DJF": -0.3,
+        "JFM": -0.3,
+        "FMA": -0.2,
+        "MAM": -0.1,
+        "AMJ": -0.1,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -911,9 +1051,23 @@
   },
   "1986-87": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.3,
+        "JAS": 0.6,
+        "ASO": 0.8,
+        "SON": 1.0,
+        "OND": 1.2,
+        "NDJ": 1.4,
+        "DJF": 1.5,
+        "JFM": 1.4,
+        "FMA": 1.1,
+        "MAM": 0.9,
+        "AMJ": 0.9,
+        "MJJ": 0.9
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1002,9 +1156,23 @@
   },
   "1987-88": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 1.1,
+        "JAS": 1.3,
+        "ASO": 1.3,
+        "SON": 1.2,
+        "OND": 1.0,
+        "NDJ": 0.8,
+        "DJF": 0.5,
+        "JFM": 0.1,
+        "FMA": -0.4,
+        "MAM": -0.9,
+        "AMJ": -1.5,
+        "MJJ": -1.7
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1093,9 +1261,23 @@
   },
   "1988-89": {
     "enso": {
-      "code": "SL",
+      "type": "La Ni\u00f1a",
       "strength": "Strong",
-      "phase": "La Ni\u00f1a"
+      "code": "SL",
+      "values": {
+        "JJA": -1.6,
+        "JAS": -1.4,
+        "ASO": -1.4,
+        "SON": -1.7,
+        "OND": -1.9,
+        "NDJ": -1.9,
+        "DJF": -1.6,
+        "JFM": -1.4,
+        "FMA": -1.1,
+        "MAM": -0.9,
+        "AMJ": -0.6,
+        "MJJ": -0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1184,9 +1366,23 @@
   },
   "1989-90": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.4,
+        "JAS": -0.4,
+        "ASO": -0.3,
+        "SON": -0.2,
+        "OND": -0.1,
+        "NDJ": 0.1,
+        "DJF": 0.3,
+        "JFM": 0.3,
+        "FMA": 0.3,
+        "MAM": 0.3,
+        "AMJ": 0.2,
+        "MJJ": 0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1275,9 +1471,23 @@
   },
   "1990-91": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.2,
+        "JAS": 0.3,
+        "ASO": 0.3,
+        "SON": 0.3,
+        "OND": 0.3,
+        "NDJ": 0.4,
+        "DJF": 0.6,
+        "JFM": 0.5,
+        "FMA": 0.4,
+        "MAM": 0.4,
+        "AMJ": 0.6,
+        "MJJ": 0.7
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1366,9 +1576,23 @@
   },
   "1991-92": {
     "enso": {
-      "code": "VSE",
+      "type": "El Ni\u00f1o",
       "strength": "Very Strong",
-      "phase": "El Ni\u00f1o"
+      "code": "VSE",
+      "values": {
+        "JJA": 0.9,
+        "JAS": 0.8,
+        "ASO": 1.0,
+        "SON": 1.2,
+        "OND": 1.7,
+        "NDJ": 2.0,
+        "DJF": 2.1,
+        "JFM": 2.1,
+        "FMA": 1.9,
+        "MAM": 1.8,
+        "AMJ": 1.4,
+        "MJJ": 0.9
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1457,9 +1681,23 @@
   },
   "1992-93": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.3,
+        "ASO": 0.1,
+        "SON": 0.1,
+        "OND": 0.1,
+        "NDJ": 0.4,
+        "DJF": 0.6,
+        "JFM": 0.7,
+        "FMA": 0.9,
+        "MAM": 1.1,
+        "AMJ": 1.0,
+        "MJJ": 0.8
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1548,9 +1786,23 @@
   },
   "1993-94": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.5,
+        "ASO": 0.5,
+        "SON": 0.5,
+        "OND": 0.4,
+        "NDJ": 0.4,
+        "DJF": 0.3,
+        "JFM": 0.2,
+        "FMA": 0.2,
+        "MAM": 0.3,
+        "AMJ": 0.4,
+        "MJJ": 0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1639,9 +1891,23 @@
   },
   "1994-95": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.6,
+        "ASO": 0.8,
+        "SON": 1.0,
+        "OND": 1.2,
+        "NDJ": 1.3,
+        "DJF": 1.2,
+        "JFM": 0.9,
+        "FMA": 0.6,
+        "MAM": 0.2,
+        "AMJ": -0.1,
+        "MJJ": -0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1730,9 +1996,23 @@
   },
   "1995-96": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.4,
+        "JAS": -0.6,
+        "ASO": -0.8,
+        "SON": -0.9,
+        "OND": -1.0,
+        "NDJ": -1.0,
+        "DJF": -0.9,
+        "JFM": -0.7,
+        "FMA": -0.6,
+        "MAM": -0.4,
+        "AMJ": -0.2,
+        "MJJ": -0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1821,9 +2101,23 @@
   },
   "1996-97": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.2,
+        "JAS": -0.2,
+        "ASO": -0.2,
+        "SON": -0.2,
+        "OND": -0.3,
+        "NDJ": -0.3,
+        "DJF": -0.2,
+        "JFM": 0.0,
+        "FMA": 0.2,
+        "MAM": 0.5,
+        "AMJ": 0.8,
+        "MJJ": 1.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -1912,9 +2206,23 @@
   },
   "1997-98": {
     "enso": {
-      "code": "VSE",
+      "type": "El Ni\u00f1o",
       "strength": "Very Strong",
-      "phase": "El Ni\u00f1o"
+      "code": "VSE",
+      "values": {
+        "JJA": 1.5,
+        "JAS": 1.8,
+        "ASO": 2.1,
+        "SON": 2.2,
+        "OND": 2.3,
+        "NDJ": 2.3,
+        "DJF": 2.1,
+        "JFM": 1.8,
+        "FMA": 1.2,
+        "MAM": 0.8,
+        "AMJ": 0.1,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2003,9 +2311,23 @@
   },
   "1998-99": {
     "enso": {
-      "code": "SL",
+      "type": "La Ni\u00f1a",
       "strength": "Strong",
-      "phase": "La Ni\u00f1a"
+      "code": "SL",
+      "values": {
+        "JJA": -1.0,
+        "JAS": -1.1,
+        "ASO": -1.2,
+        "SON": -1.3,
+        "OND": -1.5,
+        "NDJ": -1.6,
+        "DJF": -1.6,
+        "JFM": -1.3,
+        "FMA": -1.0,
+        "MAM": -0.9,
+        "AMJ": -0.8,
+        "MJJ": -0.8
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2094,9 +2416,23 @@
   },
   "1999-00": {
     "enso": {
-      "code": "ML",
+      "type": "La Ni\u00f1a",
       "strength": "Moderate",
-      "phase": "La Ni\u00f1a"
+      "code": "ML",
+      "values": {
+        "JJA": -0.8,
+        "JAS": -0.9,
+        "ASO": -0.9,
+        "SON": -1.1,
+        "OND": -1.3,
+        "NDJ": -1.6,
+        "DJF": -1.5,
+        "JFM": -1.3,
+        "FMA": -1.1,
+        "MAM": -0.9,
+        "AMJ": -0.7,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2185,9 +2521,23 @@
   },
   "2000-01": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.3,
+        "JAS": -0.3,
+        "ASO": -0.4,
+        "SON": -0.5,
+        "OND": -0.8,
+        "NDJ": -0.8,
+        "DJF": -0.8,
+        "JFM": -0.6,
+        "FMA": -0.5,
+        "MAM": -0.4,
+        "AMJ": -0.3,
+        "MJJ": -0.1
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2276,9 +2626,23 @@
   },
   "2001-02": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.0,
+        "JAS": 0.0,
+        "ASO": 0.0,
+        "SON": -0.2,
+        "OND": -0.3,
+        "NDJ": -0.3,
+        "DJF": -0.2,
+        "JFM": 0.0,
+        "FMA": 0.0,
+        "MAM": 0.1,
+        "AMJ": 0.2,
+        "MJJ": 0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2367,9 +2731,23 @@
   },
   "2002-03": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.6,
+        "JAS": 0.8,
+        "ASO": 1.0,
+        "SON": 1.2,
+        "OND": 1.3,
+        "NDJ": 1.1,
+        "DJF": 0.9,
+        "JFM": 0.5,
+        "FMA": 0.2,
+        "MAM": -0.2,
+        "AMJ": -0.3,
+        "MJJ": -0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2458,9 +2836,23 @@
   },
   "2003-04": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.0,
+        "JAS": 0.1,
+        "ASO": 0.2,
+        "SON": 0.2,
+        "OND": 0.3,
+        "NDJ": 0.2,
+        "DJF": 0.2,
+        "JFM": 0.1,
+        "FMA": 0.1,
+        "MAM": 0.1,
+        "AMJ": 0.2,
+        "MJJ": 0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2549,9 +2941,23 @@
   },
   "2004-05": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.7,
+        "ASO": 0.7,
+        "SON": 0.7,
+        "OND": 0.7,
+        "NDJ": 0.7,
+        "DJF": 0.5,
+        "JFM": 0.4,
+        "FMA": 0.3,
+        "MAM": 0.3,
+        "AMJ": 0.2,
+        "MJJ": 0.1
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2640,9 +3046,23 @@
   },
   "2005-06": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.1,
+        "JAS": -0.1,
+        "ASO": 0.0,
+        "SON": -0.2,
+        "OND": -0.5,
+        "NDJ": -0.8,
+        "DJF": -0.9,
+        "JFM": -0.9,
+        "FMA": -0.7,
+        "MAM": -0.5,
+        "AMJ": -0.2,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2731,9 +3151,23 @@
   },
   "2006-07": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": 0.2,
+        "JAS": 0.4,
+        "ASO": 0.6,
+        "SON": 0.7,
+        "OND": 0.9,
+        "NDJ": 0.9,
+        "DJF": 0.6,
+        "JFM": 0.2,
+        "FMA": -0.1,
+        "MAM": -0.3,
+        "AMJ": -0.4,
+        "MJJ": -0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2822,9 +3256,23 @@
   },
   "2007-08": {
     "enso": {
-      "code": "SL",
+      "type": "La Ni\u00f1a",
       "strength": "Strong",
-      "phase": "La Ni\u00f1a"
+      "code": "SL",
+      "values": {
+        "JJA": -0.5,
+        "JAS": -0.8,
+        "ASO": -1.0,
+        "SON": -1.3,
+        "OND": -1.5,
+        "NDJ": -1.6,
+        "DJF": -1.7,
+        "JFM": -1.6,
+        "FMA": -1.4,
+        "MAM": -1.0,
+        "AMJ": -0.8,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -2913,9 +3361,23 @@
   },
   "2008-09": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.2,
+        "JAS": -0.2,
+        "ASO": -0.3,
+        "SON": -0.4,
+        "OND": -0.6,
+        "NDJ": -0.9,
+        "DJF": -1.0,
+        "JFM": -0.9,
+        "FMA": -0.7,
+        "MAM": -0.4,
+        "AMJ": 0.0,
+        "MJJ": 0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3004,9 +3466,23 @@
   },
   "2009-10": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.4,
+        "JAS": 0.4,
+        "ASO": 0.5,
+        "SON": 0.9,
+        "OND": 1.3,
+        "NDJ": 1.5,
+        "DJF": 1.4,
+        "JFM": 1.1,
+        "FMA": 0.7,
+        "MAM": 0.1,
+        "AMJ": -0.5,
+        "MJJ": -1.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3095,9 +3571,23 @@
   },
   "2010-11": {
     "enso": {
-      "code": "SL",
+      "type": "La Ni\u00f1a",
       "strength": "Strong",
-      "phase": "La Ni\u00f1a"
+      "code": "SL",
+      "values": {
+        "JJA": -1.2,
+        "JAS": -1.4,
+        "ASO": -1.5,
+        "SON": -1.6,
+        "OND": -1.6,
+        "NDJ": -1.5,
+        "DJF": -1.4,
+        "JFM": -1.2,
+        "FMA": -1.0,
+        "MAM": -0.8,
+        "AMJ": -0.5,
+        "MJJ": -0.3
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3186,9 +3676,23 @@
   },
   "2011-12": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.3,
+        "JAS": -0.4,
+        "ASO": -0.7,
+        "SON": -0.9,
+        "OND": -1.0,
+        "NDJ": -1.0,
+        "DJF": -0.8,
+        "JFM": -0.6,
+        "FMA": -0.5,
+        "MAM": -0.4,
+        "AMJ": -0.3,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3277,9 +3781,23 @@
   },
   "2012-13": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.3,
+        "JAS": 0.4,
+        "ASO": 0.4,
+        "SON": 0.2,
+        "OND": 0.0,
+        "NDJ": -0.3,
+        "DJF": -0.5,
+        "JFM": -0.6,
+        "FMA": -0.5,
+        "MAM": -0.4,
+        "AMJ": -0.5,
+        "MJJ": -0.5
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3368,9 +3886,23 @@
   },
   "2013-14": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": -0.5,
+        "JAS": -0.4,
+        "ASO": -0.4,
+        "SON": -0.2,
+        "OND": -0.2,
+        "NDJ": -0.3,
+        "DJF": -0.4,
+        "JFM": -0.4,
+        "FMA": -0.1,
+        "MAM": 0.1,
+        "AMJ": 0.2,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3459,9 +3991,23 @@
   },
   "2014-15": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": -0.1,
+        "JAS": -0.1,
+        "ASO": 0.1,
+        "SON": 0.4,
+        "OND": 0.5,
+        "NDJ": 0.6,
+        "DJF": 0.5,
+        "JFM": 0.5,
+        "FMA": 0.6,
+        "MAM": 0.7,
+        "AMJ": 0.9,
+        "MJJ": 1.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3550,9 +4096,23 @@
   },
   "2015-16": {
     "enso": {
-      "code": "VSE",
+      "type": "El Ni\u00f1o",
       "strength": "Very Strong",
-      "phase": "El Ni\u00f1o"
+      "code": "VSE",
+      "values": {
+        "JJA": 1.3,
+        "JAS": 1.5,
+        "ASO": 1.8,
+        "SON": 2.0,
+        "OND": 2.2,
+        "NDJ": 2.3,
+        "DJF": 2.1,
+        "JFM": 1.8,
+        "FMA": 1.3,
+        "MAM": 0.7,
+        "AMJ": 0.1,
+        "MJJ": -0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3641,9 +4201,23 @@
   },
   "2016-17": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.7,
+        "JAS": -0.8,
+        "ASO": -0.9,
+        "SON": -1.0,
+        "OND": -1.0,
+        "NDJ": -0.9,
+        "DJF": -0.6,
+        "JFM": -0.4,
+        "FMA": -0.2,
+        "MAM": -0.1,
+        "AMJ": 0.0,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3732,9 +4306,23 @@
   },
   "2017-18": {
     "enso": {
-      "code": "ML",
+      "type": "La Ni\u00f1a",
       "strength": "Moderate",
-      "phase": "La Ni\u00f1a"
+      "code": "ML",
+      "values": {
+        "JJA": -0.2,
+        "JAS": -0.5,
+        "ASO": -0.6,
+        "SON": -0.8,
+        "OND": -1.0,
+        "NDJ": -1.1,
+        "DJF": -1.1,
+        "JFM": -1.0,
+        "FMA": -0.9,
+        "MAM": -0.7,
+        "AMJ": -0.3,
+        "MJJ": 0.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3823,9 +4411,23 @@
   },
   "2018-19": {
     "enso": {
-      "code": "WE",
+      "type": "El Ni\u00f1o",
       "strength": "Weak",
-      "phase": "El Ni\u00f1o"
+      "code": "WE",
+      "values": {
+        "JJA": 0.1,
+        "JAS": 0.2,
+        "ASO": 0.4,
+        "SON": 0.6,
+        "OND": 0.8,
+        "NDJ": 0.8,
+        "DJF": 0.7,
+        "JFM": 0.6,
+        "FMA": 0.6,
+        "MAM": 0.5,
+        "AMJ": 0.4,
+        "MJJ": 0.2
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -3914,9 +4516,23 @@
   },
   "2019-20": {
     "enso": {
-      "code": null,
+      "type": null,
       "strength": null,
-      "phase": null
+      "code": null,
+      "values": {
+        "JJA": 0.0,
+        "JAS": -0.1,
+        "ASO": 0.0,
+        "SON": 0.2,
+        "OND": 0.3,
+        "NDJ": 0.2,
+        "DJF": 0.1,
+        "JFM": 0.1,
+        "FMA": 0.0,
+        "MAM": -0.2,
+        "AMJ": -0.5,
+        "MJJ": -0.7
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4005,9 +4621,23 @@
   },
   "2020-21": {
     "enso": {
-      "code": "ML",
+      "type": "La Ni\u00f1a",
       "strength": "Moderate",
-      "phase": "La Ni\u00f1a"
+      "code": "ML",
+      "values": {
+        "JJA": -0.8,
+        "JAS": -0.8,
+        "ASO": -1.2,
+        "SON": -1.4,
+        "OND": -1.5,
+        "NDJ": -1.4,
+        "DJF": -1.3,
+        "JFM": -1.2,
+        "FMA": -1.1,
+        "MAM": -0.9,
+        "AMJ": -0.7,
+        "MJJ": -0.6
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4096,9 +4726,23 @@
   },
   "2021-22": {
     "enso": {
-      "code": "ML",
+      "type": "La Ni\u00f1a",
       "strength": "Moderate",
-      "phase": "La Ni\u00f1a"
+      "code": "ML",
+      "values": {
+        "JJA": -0.6,
+        "JAS": -0.8,
+        "ASO": -0.9,
+        "SON": -1.1,
+        "OND": -1.2,
+        "NDJ": -1.2,
+        "DJF": -1.2,
+        "JFM": -1.1,
+        "FMA": -1.2,
+        "MAM": -1.3,
+        "AMJ": -1.2,
+        "MJJ": -0.9
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4187,9 +4831,23 @@
   },
   "2022-23": {
     "enso": {
-      "code": "ML",
+      "type": "La Ni\u00f1a",
       "strength": "Moderate",
-      "phase": "La Ni\u00f1a"
+      "code": "ML",
+      "values": {
+        "JJA": -0.9,
+        "JAS": -0.9,
+        "ASO": -1.1,
+        "SON": -1.1,
+        "OND": -1.0,
+        "NDJ": -1.0,
+        "DJF": -0.9,
+        "JFM": -0.7,
+        "FMA": -0.5,
+        "MAM": -0.3,
+        "AMJ": 0.0,
+        "MJJ": 0.3
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4278,9 +4936,23 @@
   },
   "2023-24": {
     "enso": {
-      "code": "ME",
+      "type": "El Ni\u00f1o",
       "strength": "Moderate",
-      "phase": "El Ni\u00f1o"
+      "code": "ME",
+      "values": {
+        "JJA": 0.5,
+        "JAS": 0.8,
+        "ASO": 1.0,
+        "SON": 1.3,
+        "OND": 1.4,
+        "NDJ": 1.4,
+        "DJF": 1.1,
+        "JFM": 0.8,
+        "FMA": 0.4,
+        "MAM": 0.0,
+        "AMJ": -0.3,
+        "MJJ": -0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4369,9 +5041,23 @@
   },
   "2024-25": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.5,
+        "JAS": -0.6,
+        "ASO": -0.7,
+        "SON": -0.8,
+        "OND": -0.9,
+        "NDJ": -1.0,
+        "DJF": -1.1,
+        "JFM": -0.8,
+        "FMA": -0.7,
+        "MAM": -0.5,
+        "AMJ": -0.5,
+        "MJJ": -0.4
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4460,9 +5146,23 @@
   },
   "2025-26": {
     "enso": {
-      "code": "WL",
+      "type": "La Ni\u00f1a",
       "strength": "Weak",
-      "phase": "La Ni\u00f1a"
+      "code": "WL",
+      "values": {
+        "JJA": -0.4,
+        "JAS": -0.6,
+        "ASO": -0.8,
+        "SON": -0.9,
+        "OND": -1.0,
+        "NDJ": -1.0,
+        "DJF": -0.9,
+        "JFM": -0.8,
+        "FMA": -0.4,
+        "MAM": 0.0,
+        "AMJ": 0.5,
+        "MJJ": 1.0
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
@@ -4551,9 +5251,28 @@
   },
   "2026-27": {
     "enso": {
-      "code": "SE",
-      "strength": "Strong",
-      "phase": "El Ni\u00f1o"
+      "type": "El Ni\u00f1o",
+      "strength": "Very Strong",
+      "code": "VSE",
+      "projected": {
+        "strength": "Very Strong",
+        "code": "VSE"
+      },
+      "provisional": true,
+      "values": {
+        "JJA": 1.4,
+        "JAS": 1.7,
+        "ASO": 2.0,
+        "SON": 2.2,
+        "OND": null,
+        "NDJ": null,
+        "DJF": null,
+        "JFM": null,
+        "FMA": null,
+        "MAM": null,
+        "AMJ": null,
+        "MJJ": null
+      }
     },
     "scandi_season_starts": {
       "avg_based": {
