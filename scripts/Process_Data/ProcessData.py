@@ -442,7 +442,7 @@ def process_data():
     # Write the dates to a JSON file
     output_json_path = os.path.join(DERIVED_DIR, 'Sukayu-Winters-Data.json')
     with open(output_json_path, 'w') as file:
-        json.dump(seasons_data, file, indent=2)
+        json.dump(seasons_data, file)
         print(f"JSON - DATA - File written")
 
 
