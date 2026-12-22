@@ -12,16 +12,7 @@ sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__f
 # Import modules in scripts/utilities/
 from paths import (DATABASE_EXP_FILE, FIGURES_DIR)
 from utils import (db_connect, db_query, is_after_month_day)
-from i10n import (TRANSLATIONS)
-
-# # Debug Print
-# print (PROJECT_ROOT)
-# print (SCRIPTS_DIR)
-# print (UTILITIES_DIR)
-# print (FIGURES_DIR)
-# print (DATABASE_PATH)
-# print (DATABASE_EXP_FILE)
-# sys.exit()
+from i10n import (TRANSLATIONS, set_language)
 
 # ==============================================================================
 # L10N SETTINGS
@@ -37,8 +28,8 @@ RANGE_END = 600
 RANGE_STEP = 50
 DEPTH_LINE = True  # Draw the daily snowdepth line (--no-depth-line turns it off)
 # Temperature visualization constants
-TEMP_MAX = 15  # Maximum temperature shown (°C)
-TEMP_MIN = -15  # Minimum temperature shown (°C)
+TEMP_MAX = 20  # Maximum temperature shown (°C)
+TEMP_MIN = -20  # Minimum temperature shown (°C)
 TEMP_RANGE = TEMP_MAX - TEMP_MIN
 # Display constants
 PIXEL_DEPTH = 3 # 1/2/3 for different display resolutions
@@ -146,7 +137,6 @@ HEADER_SNOWFALL_XY = (-8, 15)  # From the chart's top-right corner to the text's
 ATTRIBUTION_FONT_SIZE = 'xx-small'  # Relative to the base font size
 ATTRIBUTION_BOTTOM_PX = 4           # Gap between the attribution and the bottom edge of the image (px at 1x)
 SEASONS_ONLY_ATTRIBUTION_PX = 28    # Extra band below the seasons-only strip, for the attribution
-# SEASON_BLOCK_HEIGHT = 180  # Increased height for season blocks to accommodate temperature chart
 
 
 # ==============================================================================
@@ -230,13 +220,6 @@ def adjust_date_range(year):
         
     return start_date, end_date
 
-# ------------------------------------------------------------------------------
-# Language selection
-def set_language(lang='en'):
-    if lang not in TRANSLATIONS:
-        raise ValueError(f"Language '{lang}' not supported. Available languages: {', '.join(TRANSLATIONS.keys())}")
-    return TRANSLATIONS[lang]
-
 
 # ------------------------------------------------------------------------------
 # Load Winter Data
@@ -292,24 +275,14 @@ def load_winter_data(winter_year, db_path):
     # Convert update_date to datetime
     daily_data['update_date'] = pd.to_datetime(daily_data['update_date'])
     
-    # Build depths and milestones data structure (same as before)
     depths = {
-        'max': row['snowdepths_max'],
-        'first': {},
-        'last': {},
         'fin': row['snowdepths_fin']
     }
-    
+
+    # First and last date at each depth milestone
     milestones = {}
-    
-    # Populate depth milestones
     for depth in range(RANGE_START, RANGE_END, RANGE_STEP):
-        first_date = row[f'snowdepths_first_{depth}']
-        last_date = row[f'snowdepths_last_{depth}']
-        
-        depths['first'][str(depth)] = first_date
-        depths['last'][str(depth)] = last_date
-        milestones[f'{depth}cm'] = [(first_date, last_date)]
+        milestones[f'{depth}cm'] = [(row[f'snowdepths_first_{depth}'], row[f'snowdepths_last_{depth}'])]
     
     # Rest of the data structure building remains the same
     seasons = {
@@ -324,17 +297,7 @@ def load_winter_data(winter_year, db_path):
         'lst': row['snowfalls_lst'],
         'fst_subs': row['snowfalls_fst_subs'],
         'lst_subs': row['snowfalls_lst_subs'],
-        'total': row['snowfalls_total'],
-        'days_over': {
-            '10': row['snowfalls_days_over_10'],
-            '20': row['snowfalls_days_over_20'],
-            '30': row['snowfalls_days_over_30'],
-            '40': row['snowfalls_days_over_40'],
-            '50': row['snowfalls_days_over_50'],
-            '60': row['snowfalls_days_over_60'],
-            '70': row['snowfalls_days_over_70'],
-            '80': row['snowfalls_days_over_80']
-        }
+        'total': row['snowfalls_total']
     }
     
     enso = {
@@ -349,7 +312,6 @@ def load_winter_data(winter_year, db_path):
         'milestones': milestones,
         'seasons': seasons,
         'snowfalls': snowfalls,
-        'max_depth': depths['max'],
         'daily_data': daily_data  # Add daily data to the return structure
     }
 
@@ -408,9 +370,6 @@ def plot_seasons_only(winter_year, data, lang='en'):
     ax = fig.add_axes([0, band, 1, 1 - band])
     
     # Date range - must match full graph
-    # year = int(winter_year.split('-')[0])
-    # start_date = datetime(year, 9, 1)
-    # end_date = datetime(year + 1, 7, 1)
     year = int(winter_year.split('-')[0])
     start_date, end_date = adjust_date_range(year)
     ax.set_xlim(start_date, end_date)
@@ -587,10 +546,7 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
                     color=COLOR_DEPTH_MAX_MARKER, size='small', weight='bold', zorder=4000)
 
 
-    # Draw snow depth blocks
-    # depths = [500, 400, 300, 200, 100]  # Order matters for stacking
     depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
-    # print(f"Depths: {depths}")
     colors = [COLOR_DEPTH_BLOCK] * len(depths)
     
     # Draw snow depth blocks
@@ -599,7 +555,6 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
             start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
             end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
             
-            # base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
             base_zorder = (len(depths) - i) * 5  # Higher depth blocks get lower base zorder
             
             # Draw borders and fills as before...
@@ -634,40 +589,6 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
             ax.text(end_date + timedelta(days=2), depth + 5, end_label,
                    horizontalalignment='left', verticalalignment='bottom',
                    color=COLOR_DEPTH_LABEL, size='x-small', zorder=base_zorder + 3)
-
-            # # DEPRECATED (for now): Label using the reference point       
-            # # (needed label_x and block_count, removed when this helper was extracted; see git history)
-            # # Label using the reference point
-            # # Draw small line above label (except for first actual block)
-            # if block_count > 0:  # If not the first block we've drawn
-            #     # Line should be same color/width as borders
-            #     # Position it 10px above the text which is at depth-10
-            #     line_y = depth + 1  # text is at depth-10, so line goes 10px above that
-                
-            #     # Draw a short line (e.g., 10px wide centered on the label position)
-            #     line_start = label_x - timedelta(days=7)  # Adjust days to control line width
-            #     line_end = label_x + timedelta(days=7)
-                
-            #     ax.plot([line_start, line_end], [line_y, line_y], 
-            #            color='#999999', linewidth=1, zorder=1000)  # Just below label zorder
-            
-            #     # Draw label with background
-            #     ax.text(label_x, depth-10, f'{depth}cm',
-            #            horizontalalignment='center', verticalalignment='top',
-            #            color='#999999',
-            #            bbox=dict(
-            #             facecolor='#e6e6e6', 
-            #             edgecolor='none', 
-            #             pad=6
-            #             ),
-            #            zorder=990)
-
-            # else:
-            #     # First block label without background
-            #     ax.text(label_x, depth-10, f'{depth}cm',
-            #            horizontalalignment='center', verticalalignment='top',
-            #            color='#999999',
-            #            zorder=1000)
 
 
 # ------------------------------------------------------------------------------
@@ -800,11 +721,6 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
         valid_temp = data['daily_data'].dropna(subset=['temp_avg_7dcra'])
 
         if not valid_temp.empty:
-            # Temperature range shown in the seasons band
-            TEMP_MAX = 20                            # Maximum temperature (°C)
-            TEMP_MIN = -20                           # Minimum temperature (°C)
-            TEMP_RANGE = TEMP_MAX - TEMP_MIN         # Temperature range for scaling
-
             # Function to map temperature values to the season block area
             def temp_to_y(temp):
                 # Normalize temperature to 0-1 range within TEMP_MIN to TEMP_MAX
@@ -1221,31 +1137,6 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
 
 # ------------------------------------------------------------------------------
 # Video Creation
-# def create_video_from_pngs_x(input_pattern, output_file, frame_duration=1):
-#     """
-#     Create video from PNG files.
-#     input_pattern: Path pattern for input files, e.g., "../outputs/figures/*.en.png"
-#     output_file: Path for output video file, e.g., "../outputs/figures/animation.mp4"
-#     frame_duration: How long each frame should show (in seconds)
-#     """
-#     ffmpeg_cmd = [
-#         'ffmpeg',
-#         '-y',  # Overwrite output file if it exists
-#         '-framerate', f'1/{frame_duration}',  # One frame every 2 seconds
-#         '-pattern_type', 'glob',
-#         '-i', input_pattern,
-#         '-c:v', 'libx264',  # Use H.264 codec
-#         '-pix_fmt', 'yuv420p',  # Required for compatibility
-#         '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=30',  # Output video framerate
-#         output_file
-#     ]
-    
-#     try:
-#         subprocess.run(ffmpeg_cmd, check=True)
-#         print(f"- Video created successfully: {output_file}\n")
-#     except subprocess.CalledProcessError as e:
-#         print(f"❌ Error creating video: {e}\n\n")
-
 def create_video_from_pngs(input_pattern, output_file, still_duration=1, crossfade_duration=4, framerate=24):
     """
     Create video from PNG files with crossfades between images.

@@ -14,11 +14,11 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 2 — Delete
 
-- [ ] Delete the commented-out `create_video_from_pngs_x`, the "DEPRECATED" depth label block and the smaller leftovers (D1, D2, D4).
-- [ ] Delete the local `set_language()` and import it from `i10n` (C3).
-- [ ] Remove the unused values from `load_winter_data()`; keep `depths['fin']` and `milestones` (C5).
-- [ ] Set the top-level `TEMP_MAX` / `TEMP_MIN` to 20 / -20 and delete the local copies (D3).
-- [ ] Check.
+- [x] Delete the commented-out `create_video_from_pngs_x`, the "DEPRECATED" depth label block and the smaller leftovers (D1, D2, D4).
+- [x] Delete the local `set_language()` and import it from `i10n` (C3).
+- [x] Remove the unused values from `load_winter_data()`; keep `depths['fin']` and `milestones` (C5).
+- [x] Set the top-level `TEMP_MAX` / `TEMP_MIN` to 20 / -20 and delete the local copies (D3).
+- [x] Check.
 
 ## Phase 3 — Shared setup
 
