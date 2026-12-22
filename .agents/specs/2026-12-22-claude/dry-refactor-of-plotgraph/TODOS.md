@@ -30,11 +30,11 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 4 — Seasons band
 
-- [ ] Add `draw_date_label()`.
-- [ ] Add `draw_seasons_band()`, using `draw_date_label()` for all season labels, and use it in both chart functions (A3).
-- [ ] Pass in each chart's current top line width, unchanged.
-- [ ] Add `draw_jan1_mark()` and use it for all three line segments (A4).
-- [ ] Check.
+- [x] Add `draw_date_label()`.
+- [x] Add `draw_seasons_band()`, using `draw_date_label()` for all season labels, and use it in both chart functions (A3).
+- [x] Pass in each chart's current top line width, unchanged.
+- [x] Add `draw_jan1_mark()` and use it for all three line segments (A4).
+- [x] Check.
 
 ## Phase 5 — Snow chart
 

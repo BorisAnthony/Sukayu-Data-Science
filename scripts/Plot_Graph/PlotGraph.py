@@ -346,6 +346,50 @@ def draw_header_text(ax, text, xy, corner=(0, 1), **style):
 
 
 # ------------------------------------------------------------------------------
+# Date Label
+def draw_date_label(ax, date_xy, caption_xy, date_text, caption, color, ha, va, zorder=3):
+    """Draw a bold date and its small caption, each at its own position. Returns the caption."""
+    ax.text(*date_xy, date_text, horizontalalignment=ha, verticalalignment=va,
+            color=color, weight='bold', zorder=zorder)
+    return ax.text(*caption_xy, caption, horizontalalignment=ha, verticalalignment=va,
+                   color=color, size='small', zorder=zorder)
+
+
+# ------------------------------------------------------------------------------
+# Seasons Band (shared by all charts)
+def draw_seasons_band(ax, seasons, x_range, top, bottom, label_y, baseline_width, t):
+    """Draw the season colours, their names and start dates, and the line along the top of the band."""
+    text_y_season, text_y_date = label_y
+    season_dates = [(season, parse_date(seasons[season])) for season in SEASON_COLORS if seasons[season]]
+    season_dates.sort(key=lambda x: x[1])
+
+    # Summer spans the entire width; the other seasons are drawn over it
+    ax.fill_between(x_range, top, bottom, color=SEASON_COLORS['sum'], alpha=1.0, zorder=10)
+
+    for i, (season, start) in enumerate(season_dates):
+        if season != 'sum':
+            if i + 1 == len(season_dates):  # No later season to end this one
+                continue
+            ax.fill_between([start, season_dates[i + 1][1]], top, bottom,
+                            color=SEASON_COLORS[season], alpha=1.0, zorder=11)
+
+        label_x = start + timedelta(days=2)  # 10px offset
+        draw_date_label(ax, (label_x, text_y_date), (label_x, text_y_season),
+                        start.strftime(t['date_formats']['m_d']), t['seasons'][season],
+                        COLOR_SEASON_TEXT, 'left', 'center', zorder=12)
+
+    # Top border
+    ax.plot(x_range, [top, top], color=COLOR_BASELINE, linewidth=baseline_width, zorder=100)
+
+
+def draw_jan1_mark(ax, year, top, bottom, color, alpha):
+    """Draw the Jan 1st mark of the winter starting in year, from top to bottom."""
+    jan_first = datetime(year + 1, 1, 1)
+    ax.plot([jan_first, jan_first], [top, bottom], color=color, linewidth=pxd(LW_JAN1_TICK),
+            zorder=300, alpha=alpha, solid_capstyle='butt')  # Use butt capstyle for sharp ends
+
+
+# ------------------------------------------------------------------------------
 # JMA Attribution
 def draw_attribution(fig, text, x, y):
     """Bottom-left JMA source citation and processing statement, as JMA's terms of use require."""
@@ -362,10 +406,6 @@ def plot_seasons_only(winter_year, data, lang='en'):
     # Get translations
     t = set_language(lang)
 
-
-    season_names = t['seasons']
-    date_formats = t['date_formats']
-    
     # Base parameters in pixels
     SEASON_BLOCK_HEIGHT_PX = 40  # Height of season blocks in pixels
     VERTICAL_PADDING_PX = 20  # Padding above and below blocks
@@ -392,70 +432,12 @@ def plot_seasons_only(winter_year, data, lang='en'):
         spine.set_visible(False)
     
     
-    # Convert dates and create season blocks
-    season_dates = []
-    for season in ['aut', 'win', 'spr', 'sum']:
-        if seasons := data['seasons'].get(season):
-            season_dates.append((season, parse_date(seasons)))
-    season_dates.sort(key=lambda x: x[1])
-    
-    # Draw summer bar (spans entire width)
-    ax.fill_between([start_date, end_date], [block_top, block_top], 
-                    [block_bottom, block_bottom],
-                    color=SEASON_COLORS['sum'], alpha=1.0, zorder=10)
-    
-    # Text positions - calculate relative to block
-    text_y_season = block_bottom + SEASON_BLOCK_HEIGHT_PX * 0.65  # 65% from bottom
-    text_y_date = block_bottom + SEASON_BLOCK_HEIGHT_PX * 0.25    # 25% from bottom
-    
-    # Add summer label if we have a date
-    summer_dates = [d for d in season_dates if d[0] == 'sum']
-    if summer_dates:
-        summer_start = summer_dates[0][1]
-        summer_label = summer_start + timedelta(days=2)
-        summer_date = summer_start.strftime(date_formats['m_d'])
+    # Season name and date positions - 65% and 25% from the bottom of the block
+    label_y = (block_bottom + SEASON_BLOCK_HEIGHT_PX * 0.65, block_bottom + SEASON_BLOCK_HEIGHT_PX * 0.25)
+    draw_seasons_band(ax, data['seasons'], [start_date, end_date], block_top, block_bottom,
+                      label_y, pxd(LW_BASELINE), t)
+    draw_jan1_mark(ax, year, block_top, block_bottom, COLOR_JAN1_TICK, ALPHA_JAN1_TICK)
 
-        ax.text(summer_label, text_y_season, f"{season_names['sum']}",
-                horizontalalignment='left', verticalalignment='center',
-                color=COLOR_SEASON_TEXT, zorder=12, size='small')
-
-        ax.text(summer_label, text_y_date, f"{summer_date}",
-                horizontalalignment='left', verticalalignment='center',
-                color=COLOR_SEASON_TEXT, zorder=12, weight='bold')
-    
-    # Overlay other seasons
-    if len(season_dates) >= 2:
-        for i in range(len(season_dates)-1):
-            season, start = season_dates[i]
-            _, end = season_dates[i+1]
-            
-            if season != 'sum':
-                ax.fill_between([start, end], [block_top, block_top], 
-                                [block_bottom, block_bottom],
-                                color=SEASON_COLORS[season], alpha=1.0, zorder=11)
-                
-                label_x = start + timedelta(days=2)
-                season_text = season_names[season]
-                date_text = start.strftime(date_formats['m_d'])
-
-                ax.text(label_x, text_y_season, f"{season_text}",
-                        horizontalalignment='left', verticalalignment='center',
-                        color=COLOR_SEASON_TEXT, zorder=12, size='small')
-
-                ax.text(label_x, text_y_date, f"{date_text}",
-                        horizontalalignment='left', verticalalignment='center',
-                        color=COLOR_SEASON_TEXT, zorder=12, weight='bold')
-
-    # Draw the top border
-    ax.plot([start_date, end_date], [block_top, block_top], 
-            color=COLOR_BASELINE, linewidth=pxd(LW_BASELINE), zorder=100)
-    
-    # Draw Jan 1st tick mark
-    jan_first = datetime(year + 1, 1, 1)
-    ax.plot([jan_first, jan_first], [block_top, block_bottom], 
-            color=COLOR_JAN1_TICK, linewidth=pxd(LW_JAN1_TICK), zorder=300, alpha=ALPHA_JAN1_TICK, 
-            solid_capstyle='butt')
-    
     # Remove all ticks and labels
     ax.set_xticks([])
     ax.set_yticks([])
@@ -649,63 +631,9 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
 
     # Seasons Band -------------------------------------------------------------
-    seasons = data['seasons']
-
-    # Convert dates and create season blocks
-    season_dates = []
-    for season in ['aut', 'win', 'spr', 'sum']:
-        if seasons[season]:
-            season_dates.append((season, parse_date(seasons[season])))
-    season_dates.sort(key=lambda x: x[1])
-
-    full_start = datetime(year, 9, 1)     # September 1st
-    full_end = datetime(year + 1, 7, 1)   # July 1st next year
-    text_y_season, text_y_date = layout['season_label_y']
-
-    # Draw complete summer bar first (spans entire width)
-    ax.fill_between([full_start, full_end], [season_top, season_top], [season_bottom, season_bottom],
-                    color=SEASON_COLORS['sum'], alpha=1.0, zorder=10)
-
-    # Add summer label - only if we have a summer start date
-    summer_dates = [d for d in season_dates if d[0] == 'sum']
-    if summer_dates:
-        summer_start = summer_dates[0][1]
-        summer_label = summer_start + timedelta(days=2)
-        summer_date = summer_start.strftime(date_formats['m_d'])
-
-        ax.text(summer_label, text_y_season, f"{season_names['sum']}",
-                horizontalalignment='left', verticalalignment='center',
-                color=COLOR_SEASON_TEXT, zorder=12, size='small')
-
-        ax.text(summer_label, text_y_date, f"{summer_date}",
-                horizontalalignment='left', verticalalignment='center',
-                color=COLOR_SEASON_TEXT, zorder=12, weight='bold')
-
-    # Then overlay other seasons where we have dates
-    if len(season_dates) >= 2:  # Need at least 2 dates to draw blocks
-        for i in range(len(season_dates)-1):
-            season, start = season_dates[i]
-            _, end = season_dates[i+1]
-
-            if season != 'sum':  # Skip summer as it's already drawn
-                ax.fill_between([start, end], [season_top, season_top], [season_bottom, season_bottom],
-                              color=SEASON_COLORS[season], alpha=1.0, zorder=11)
-
-                # Add season label at start of block with date
-                label_x = start + timedelta(days=2)  # 10px offset
-                season_text = season_names[season]
-                date_text = start.strftime(date_formats['m_d'])
-
-                ax.text(label_x, text_y_season, f"{season_text}",
-                        horizontalalignment='left', verticalalignment='center',
-                        color=COLOR_SEASON_TEXT, zorder=12, size='small')
-
-                ax.text(label_x, text_y_date, f"{date_text}",
-                        horizontalalignment='left', verticalalignment='center',
-                        color=COLOR_SEASON_TEXT, zorder=12, weight='bold')
-
-    # Draw the top border for the summer block
-    ax.plot([full_start, full_end], [season_top, season_top], color=COLOR_BASELINE, linewidth=LW_BASELINE, zorder=100)
+    # Always drawn up to July 1st: in leap years the axis ends a day earlier, which clips it
+    draw_seasons_band(ax, data['seasons'], [start_date, datetime(year + 1, 7, 1)], season_top, season_bottom,
+                      layout['season_label_y'], LW_BASELINE, t)
 
 
     # Temperature Overlay On Seasons Band ("full" chart only) ------------------
@@ -966,14 +894,10 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
         )
         label.set(bbox=bbox)
 
-    # Draw Jan 1st tick mark
-    jan_first = datetime(year + 1, 1, 1)  # January 1st of the winter year
-    ax.plot([jan_first, jan_first], [season_top, layout['jan1_tick_bottom']],
-            color=COLOR_JAN1_TICK, linewidth=pxd(LW_JAN1_TICK), zorder=300, alpha=ALPHA_JAN1_TICK,
-            solid_capstyle='butt')  # Use butt capstyle for sharp ends
-    ax.plot([jan_first, jan_first], [layout['jan1_tick_bottom'], layout['jan1_axis_tick_bottom']],
-            color=COLOR_JAN1_TICK_AXIS, linewidth=pxd(LW_JAN1_TICK), zorder=300, alpha=ALPHA_JAN1_TICK_AXIS,
-            solid_capstyle='butt')  # Use butt capstyle for sharp ends
+    # Draw Jan 1st tick mark, across the seasons band and then below it
+    draw_jan1_mark(ax, year, season_top, layout['jan1_tick_bottom'], COLOR_JAN1_TICK, ALPHA_JAN1_TICK)
+    draw_jan1_mark(ax, year, layout['jan1_tick_bottom'], layout['jan1_axis_tick_bottom'],
+                   COLOR_JAN1_TICK_AXIS, ALPHA_JAN1_TICK_AXIS)
 
 
     # Other Axis Options -------------------------------------------------------
