@@ -136,6 +136,12 @@ LAYOUTS = {
     },
 }
 
+# HEADER: (px right, px up) from the chart's top-left corner to the text's baseline, at 1x
+HEADER_LOCATION_XY = (0, 71)
+HEADER_TITLE_XY = (0, 42)
+HEADER_ENSO_XY = (0, 15)
+HEADER_SNOWFALL_XY = (-8, 15)  # From the chart's top-right corner to the text's right end; negative x = left
+
 # JMA attribution, bottom-left of every render (required by JMA's terms of use)
 ATTRIBUTION_FONT_SIZE = 'xx-small'  # Relative to the base font size
 ATTRIBUTION_BOTTOM_PX = 4           # Gap between the attribution and the bottom edge of the image (px at 1x)
@@ -349,6 +355,15 @@ def load_winter_data(winter_year, db_path):
 
 
 # ------------------------------------------------------------------------------
+# Header Text
+def draw_header_text(ax, text, xy, corner=(0, 1), **style):
+    """Draw text at xy = (px right, px up) from a chart corner: (0, 1) is top-left, (1, 1) is top-right."""
+    return ax.annotate(text, xy=corner, xycoords='axes fraction',
+                       xytext=(pxd(xy[0]), pxd(xy[1])), textcoords='offset pixels',
+                       va='baseline', **style)
+
+
+# ------------------------------------------------------------------------------
 # JMA Attribution
 def draw_attribution(fig, text, x, y):
     """Bottom-left JMA source citation and processing statement, as JMA's terms of use require."""
@@ -365,12 +380,14 @@ def plot_seasons_only(winter_year, data, lang='en'):
     # Get translations
     t = set_language(lang)
 
+
     season_names = t['seasons']
     date_formats = t['date_formats']
     
     # Font settings
-    plt.rcParams['font.family'] = 'SF Mono Square'
-    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(14)
+    # (alternatives tried: 'Fira Code', 'IBM Plex Mono', 'IBM Plex Sans JP', 'Noto Sans CJK JP')
+    plt.rcParams['font.family'] = 'SF Mono Square' if lang == 'en' else 'SF Mono Square'
+    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(12)
 
     # Base parameters in pixels
     FIXED_WIDTH_PX = 1525  # Fixed graph width in pixels
@@ -679,8 +696,8 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
     # Font settings
     # (alternatives tried: 'Fira Code', 'IBM Plex Mono', 'IBM Plex Sans JP', 'Noto Sans CJK JP')
-    plt.rcParams['font.family'] = 'SF Mono Square'
-    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(14)
+    plt.rcParams['font.family'] = 'SF Mono Square' if lang == 'en' else 'SF Mono Square'
+    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(12)
 
     # Chart regions, in chart units (Y=0 is the top of the seasons band)
     season_top = 0
@@ -887,11 +904,14 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
             # Remove existing labels first
             ax_temp.set_yticklabels([])
 
+            # Special Strings
+            DEGREE_C = "°C" if lang == 'en' else "℃"
+
             # Manually add text objects at the correct positions
             for i, (pos, label, color) in enumerate([
-                (-10, "-10 °C", COLOR_TEMP_COLD),
-                (0, "  0 °C", COLOR_TEMP_AXIS),
-                (10, "+10 °C", COLOR_TEMP_WARM)
+                (-10, f"-10 {DEGREE_C}", COLOR_TEMP_COLD),
+                (0, f"  0 {DEGREE_C}", COLOR_TEMP_AXIS),
+                (10, f"+10 {DEGREE_C}", COLOR_TEMP_WARM)
             ]):
                 ax_temp.text(
                     x=1.65,  # This is the default position for right-aligned tick labels
@@ -1073,24 +1093,17 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
     # TITLE & METADATA ---------------------------------------------------------
 
-    # Set up the title
+    # Location, title and ENSO phase, each placed independently (see HEADER_*_XY)
     title = f"{season_names['win']} {winter_year}"
-    title_text = ax.set_title(title, fontsize=pxd(16), fontweight='bold', loc='left', pad=pxd(27.5))
-
-    # Location line, above the title
-    ax.annotate(metadata['location'], xy=(0, 1), xycoords=title_text,
-                xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14))
-
-    # ENSO phase (left) and total snowfall (right), on one line just above the chart
-    ax.annotate(enso_label(data['enso'], t), xy=(0, 1), xycoords='axes fraction',
-                xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14),
-                color=ENSO_COLORS.get(data['enso']['type'], COLOR_ENSO_NEUTRAL))
+    draw_header_text(ax, metadata['location'], HEADER_LOCATION_XY, fontsize=pxd(14))
+    draw_header_text(ax, title, HEADER_TITLE_XY, fontsize=pxd(16), fontweight='bold')
+    draw_header_text(ax, enso_label(data['enso'], t), HEADER_ENSO_XY, fontsize=pxd(14),
+                     color=ENSO_COLORS.get(data['enso']['type'], COLOR_ENSO_NEUTRAL))
 
     # Total snowfall: bold value right-aligned, with its label just to the left of it
     total_snow = int(data["snowfalls"]["total"]) if data["snowfalls"]["total"] is not None else 0
-    total_value = ax.annotate(f'{total_snow} cm', xy=(1, 1), xycoords='axes fraction',
-                xytext=(-pxd(6), pxd(8)), textcoords='offset points', ha='right', va='bottom',  # 1 em in from the right
-                fontsize=pxd(13), weight='bold', color=COLOR_SNOWFALL_TOTAL)
+    total_value = draw_header_text(ax, f'{total_snow} cm', HEADER_SNOWFALL_XY, corner=(1, 1), ha='right',
+                                   fontsize=pxd(13), weight='bold', color=COLOR_SNOWFALL_TOTAL)
     ax.annotate(f'{metadata["total_snowfall"]} ', xy=(0, 0), xycoords=total_value,
                 ha='right', va='bottom', fontsize=pxd(13), color=COLOR_SNOWFALL_TOTAL)
 
