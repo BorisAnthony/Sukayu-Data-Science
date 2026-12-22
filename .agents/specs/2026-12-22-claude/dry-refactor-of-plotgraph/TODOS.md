@@ -53,9 +53,9 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 7 — Final check
 
-- [ ] Search the file for leftover repeats: `strptime`, `font.family`, `1525`, `savefig`.
-- [ ] Render all winters to a temporary folder from the original and the refactored code, and compare.
-- [ ] Report what changed. No commits.
+- [x] Search the file for leftover repeats: `strptime`, `font.family`, `1525`, `savefig`.
+- [x] Render all winters to a temporary folder from the original and the refactored code, and compare.
+- [x] Report what changed. Each phase committed, as requested.
 
 ## Deferred / Out of Scope
 
