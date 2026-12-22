@@ -122,10 +122,10 @@ LAYOUTS = {
         'season_bottom': -50,              # Bottom of the seasons band
         'y_min': -300,                     # Bottom of the chart
         'season_label_y': (-17, -36),      # Season name, season start date
-        'jan1_tick_bottom': -51,           # Jan 1st mark across the seasons band ends here…
+        'jan1_tick_bottom': -50,           # Jan 1st mark across the seasons band ends here…
         'jan1_axis_tick_bottom': -68,      # …and continues below it to here
-        'markers_y': (-52, -110, -160),    # Snowfall markers: top, bottom, substantial-snowfall bottom
-        'x_spine': ('axes', 0.275),        # Month axis position
+        'markers_y': (-50, -110, -160),    # Snowfall markers: top, bottom, substantial-snowfall bottom
+        'x_spine': ('data', -50),          # Month axis position
     },
     'full': {
         'season_bottom': -200,
