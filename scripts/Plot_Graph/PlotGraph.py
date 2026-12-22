@@ -33,6 +33,16 @@ TEMP_MIN = -20  # Minimum temperature shown (°C)
 TEMP_RANGE = TEMP_MAX - TEMP_MIN
 # Display constants
 PIXEL_DEPTH = 3 # 1/2/3 for different display resolutions
+FIGURE_WIDTH_PX = 1525  # 305 days * 5px per day
+DPI = 100
+
+# STYLE: FONTS
+# Per language: very few fonts cover both Japanese and Latin text
+# (alternatives tried: 'Fira Code', 'IBM Plex Mono', 'IBM Plex Sans JP', 'Noto Sans CJK JP')
+FONTS = {
+    'en': {'family': 'SF Mono Square', 'size': 12},
+    'ja': {'family': 'SF Mono Square', 'size': 12},
+}
 
 # STYLE: COLOURS
 # Seasons band
@@ -191,6 +201,16 @@ def parse_arguments():
 def pxd(num):
     return num * PIXEL_DEPTH
 
+def parse_date(text):
+    return datetime.strptime(text, '%Y-%m-%d')
+
+def new_figure(height_px, lang):
+    """Apply the language's font settings and return a FIGURE_WIDTH_PX x height_px figure (px at 1x)."""
+    plt.rcParams['font.family'] = FONTS[lang]['family']
+    plt.rcParams['font.size'] = pxd(FONTS[lang]['size'])
+    # Matplotlib requires inches and DPI
+    return plt.figure(figsize=(pxd(FIGURE_WIDTH_PX / DPI), pxd(height_px / DPI)), dpi=DPI)
+
 def enso_label(enso, t):
     if not enso['type']:
         return t['enso']['neutral']
@@ -346,25 +366,12 @@ def plot_seasons_only(winter_year, data, lang='en'):
     season_names = t['seasons']
     date_formats = t['date_formats']
     
-    # Font settings
-    # (alternatives tried: 'Fira Code', 'IBM Plex Mono', 'IBM Plex Sans JP', 'Noto Sans CJK JP')
-    plt.rcParams['font.family'] = 'SF Mono Square' if lang == 'en' else 'SF Mono Square'
-    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(12)
-
     # Base parameters in pixels
-    FIXED_WIDTH_PX = 1525  # Fixed graph width in pixels
     SEASON_BLOCK_HEIGHT_PX = 40  # Height of season blocks in pixels
     VERTICAL_PADDING_PX = 20  # Padding above and below blocks
     FIXED_HEIGHT_PX = SEASON_BLOCK_HEIGHT_PX + VERTICAL_PADDING_PX * 2 + SEASONS_ONLY_ATTRIBUTION_PX
 
-    # Matplotlib requires inches and DPI
-    DPI = 100  # Fixed DPI
-    # Convert pixels to inches for matplotlib
-    width_in = pxd(FIXED_WIDTH_PX / DPI)
-    height_in = pxd(FIXED_HEIGHT_PX / DPI)
-    
-    # Create figure with exact size
-    fig = plt.figure(figsize=(width_in, height_in), dpi=DPI)
+    fig = new_figure(FIXED_HEIGHT_PX, lang)
     # Strip uses the full width, above the attribution band
     band = SEASONS_ONLY_ATTRIBUTION_PX / FIXED_HEIGHT_PX
     ax = fig.add_axes([0, band, 1, 1 - band])
@@ -389,7 +396,7 @@ def plot_seasons_only(winter_year, data, lang='en'):
     season_dates = []
     for season in ['aut', 'win', 'spr', 'sum']:
         if seasons := data['seasons'].get(season):
-            season_dates.append((season, datetime.strptime(seasons, '%Y-%m-%d')))
+            season_dates.append((season, parse_date(seasons)))
     season_dates.sort(key=lambda x: x[1])
     
     # Draw summer bar (spans entire width)
@@ -453,14 +460,14 @@ def plot_seasons_only(winter_year, data, lang='en'):
     ax.set_xticks([])
     ax.set_yticks([])
 
-    draw_attribution(fig, t['metadata']['attribution'], 8 / FIXED_WIDTH_PX, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
+    draw_attribution(fig, t['metadata']['attribution'], 8 / FIGURE_WIDTH_PX, ATTRIBUTION_BOTTOM_PX / FIXED_HEIGHT_PX)
 
     return fig
 
 
 # ------------------------------------------------------------------------------
 # Snow Depth & Snowfall (shared by both snow depth charts)
-def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
+def draw_snow_depth_and_snowfall(ax, fig, data, date_formats, markers):
     """Draw daily snowfall bars, the daily snowdepth line and the snow depth blocks, above Y=0."""
 
     # Plot daily snowfall as bars
@@ -552,8 +559,7 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
     # Draw snow depth blocks
     for i, (depth, color) in enumerate(zip(depths, colors)):
         if data['milestones'][f'{depth}cm'][0][0] is not None:
-            start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
-            end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
+            start_date, end_date = map(parse_date, data['milestones'][f'{depth}cm'][0])
             
             base_zorder = (len(depths) - i) * 5  # Higher depth blocks get lower base zorder
             
@@ -615,27 +621,13 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     date_formats = t['date_formats']
     snowfall_markers = t['markers']
 
-    # Font settings
-    # (alternatives tried: 'Fira Code', 'IBM Plex Mono', 'IBM Plex Sans JP', 'Noto Sans CJK JP')
-    plt.rcParams['font.family'] = 'SF Mono Square' if lang == 'en' else 'SF Mono Square'
-    plt.rcParams['font.size'] = pxd(12) if lang == 'en' else pxd(12)
-
     # Chart regions, in chart units (Y=0 is the top of the seasons band)
     season_top = 0
     season_bottom = layout['season_bottom']
     SEASON_BLOCK_HEIGHT_PX = season_top - season_bottom
 
-    # Fixed dimensions for all graphs
-    FIXED_WIDTH_PX = 1525  # 305 days * 5px per day
     FIXED_HEIGHT_PX = RANGE_END - layout['y_min']
-    DPI = 100
-
-    # Convert to inches for matplotlib
-    width_in = pxd(FIXED_WIDTH_PX / DPI)
-    height_in = pxd(FIXED_HEIGHT_PX / DPI)
-
-    # Create figure with exact size
-    fig = plt.figure(figsize=(width_in, height_in), dpi=DPI)
+    fig = new_figure(FIXED_HEIGHT_PX, lang)
     ax = fig.add_subplot(111)
 
     # Calculate date range for this specific winter
@@ -653,7 +645,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ax.xaxis.set_major_locator(major_locator)
     ax.xaxis.set_minor_locator(minor_locator)
 
-    draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, snowfall_markers)
+    draw_snow_depth_and_snowfall(ax, fig, data, date_formats, snowfall_markers)
 
 
     # Seasons Band -------------------------------------------------------------
@@ -663,7 +655,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     season_dates = []
     for season in ['aut', 'win', 'spr', 'sum']:
         if seasons[season]:
-            season_dates.append((season, datetime.strptime(seasons[season], '%Y-%m-%d')))
+            season_dates.append((season, parse_date(seasons[season])))
     season_dates.sort(key=lambda x: x[1])
 
     full_start = datetime(year, 9, 1)     # September 1st
@@ -854,7 +846,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     label_exp_offset = -20  # Additional offset for expanded labels
 
     if snowfalls['fst'] is not None:
-        first_snow = datetime.strptime(snowfalls['fst'], '%Y-%m-%d')
+        first_snow = parse_date(snowfalls['fst'])
         ax.plot([first_snow, first_snow], [markers_y_top, markers_y_bot],
                 color=COLOR_SNOWFALL_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
                 solid_capstyle='butt')
@@ -868,7 +860,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                 color=COLOR_SNOWFALL_MARKER, size='small')
 
     if snowfalls['fst_subs'] is not None:
-        first_subs = datetime.strptime(snowfalls['fst_subs'], '%Y-%m-%d')
+        first_subs = parse_date(snowfalls['fst_subs'])
         ax.plot([first_subs, first_subs], [markers_y_top, markers_subs_y_bot],
                 color=COLOR_SNOWFALL_SUBS_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
                 solid_capstyle='butt')
@@ -882,7 +874,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                 color=COLOR_SNOWFALL_SUBS_MARKER, size='small')
 
     if snowfalls['lst_subs'] is not None:
-        last_subs = datetime.strptime(snowfalls['lst_subs'], '%Y-%m-%d')
+        last_subs = parse_date(snowfalls['lst_subs'])
         ax.plot([last_subs, last_subs], [markers_y_top, markers_subs_y_bot],
                 color=COLOR_SNOWFALL_SUBS_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
                 solid_capstyle='butt')
@@ -898,7 +890,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                 color=COLOR_SNOWFALL_SUBS_MARKER, size='small')
 
     if snowfalls['lst'] is not None:
-        last_snow = datetime.strptime(snowfalls['lst'], '%Y-%m-%d')
+        last_snow = parse_date(snowfalls['lst'])
         ax.plot([last_snow, last_snow], [markers_y_top, markers_y_bot],
                 color=COLOR_SNOWFALL_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
                 solid_capstyle='butt')
@@ -915,7 +907,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     # Snowdepth Fin ------------------------------------------------------------
     # Draw final snow date marker
     if data['depths']['fin'] is not None:
-        final_snow = datetime.strptime(data['depths']['fin'], '%Y-%m-%d')
+        final_snow = parse_date(data['depths']['fin'])
         fin_markers_y_bot = 0      # Start at y=0
         fin_markers_y_top = 36    # Extend up
 
@@ -1091,8 +1083,8 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
                 output_file = f"{output_dir}/{lang}/full/{winter_year}.png"
                 os.makedirs(os.path.dirname(output_file), exist_ok=True)
                 
-                fig.savefig(output_file, 
-                    dpi=100,
+                fig.savefig(output_file,
+                    dpi=DPI,
                     bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
                     pad_inches=0)
 
@@ -1108,8 +1100,8 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
                 output_file = f"{output_dir}/{lang}/no_temps/{winter_year}.png"
                 os.makedirs(os.path.dirname(output_file), exist_ok=True)
                 
-                fig.savefig(output_file, 
-                    dpi=100,
+                fig.savefig(output_file,
+                    dpi=DPI,
                     bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
                     pad_inches=0)
 
@@ -1125,8 +1117,8 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
                 output_file_seasons = f"{output_dir}/{lang}/seasons_only/{winter_year}.png"
                 os.makedirs(os.path.dirname(output_file_seasons), exist_ok=True)
                 
-                fig_seasons.savefig(output_file_seasons, 
-                    dpi=100,
+                fig_seasons.savefig(output_file_seasons,
+                    dpi=DPI,
                     bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
                     pad_inches=0)
                 

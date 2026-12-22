@@ -22,11 +22,11 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 3 — Shared setup
 
-- [ ] Add the per-language `FONTS` table, `FIGURE_WIDTH_PX` and `DPI`.
-- [ ] Add `new_figure(height_px, lang)` and use it in both chart functions (A1, A2).
-- [ ] Use `DPI` in `savefig`, and stop passing it to `draw_snow_depth_and_snowfall()`.
-- [ ] Add `parse_date()` and use it for every `strptime` call (C4).
-- [ ] Check.
+- [x] Add the per-language `FONTS` table, `FIGURE_WIDTH_PX` and `DPI`.
+- [x] Add `new_figure(height_px, lang)` and use it in both chart functions (A1, A2).
+- [x] Use `DPI` in `savefig`, and stop passing it to `draw_snow_depth_and_snowfall()`.
+- [x] Add `parse_date()` and use it for every `strptime` call (C4).
+- [x] Check.
 
 ## Phase 4 — Seasons band
 
