@@ -47,7 +47,7 @@ FONTS = {
 
 # STYLE: COLOURS
 # Seasons band
-SEASON_COLORS = {
+COLOR_SEASONS = {
     'aut': '#D9A18C',  # Light umber for autumn
     'win': '#94BDD1',  # Light blue-grey for winter
     'spr': '#AEC99C',  # Light green for spring
@@ -361,18 +361,18 @@ def draw_date_label(ax, date_xy, caption_xy, date_text, caption, color, ha, va, 
 def draw_seasons_band(ax, seasons, x_range, top, bottom, label_y, baseline_width, t):
     """Draw the season colours, their names and start dates, and the line along the top of the band."""
     text_y_season, text_y_date = label_y
-    season_dates = [(season, parse_date(seasons[season])) for season in SEASON_COLORS if seasons[season]]
+    season_dates = [(season, parse_date(seasons[season])) for season in COLOR_SEASONS if seasons[season]]
     season_dates.sort(key=lambda x: x[1])
 
     # Summer spans the entire width; the other seasons are drawn over it
-    ax.fill_between(x_range, top, bottom, color=SEASON_COLORS['sum'], alpha=1.0, zorder=10)
+    ax.fill_between(x_range, top, bottom, color=COLOR_SEASONS['sum'], alpha=1.0, zorder=10)
 
     for i, (season, start) in enumerate(season_dates):
         if season != 'sum':
             if i + 1 == len(season_dates):  # No later season to end this one
                 continue
             ax.fill_between([start, season_dates[i + 1][1]], top, bottom,
-                            color=SEASON_COLORS[season], alpha=1.0, zorder=11)
+                            color=COLOR_SEASONS[season], alpha=1.0, zorder=11)
 
         label_x = start + timedelta(days=2)  # 10px offset
         draw_date_label(ax, (label_x, text_y_date), (label_x, text_y_season),
