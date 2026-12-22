@@ -78,7 +78,8 @@ COLOR_TEMP_AXIS = '#999999'         # Temperature axis ticks and 0 °C label
 # Axes & grid
 COLOR_GRID = '#cccccc'              # Background grid
 COLOR_X_AXIS = '#999999'            # Month labels and ticks
-COLOR_TICK_LABEL_BG = 'white'       # Background behind month labels
+COLOR_X_GRID = '#333333'            # Month axis grid lines
+COLOR_X_AXIS_TICK_LABEL_BG = 'white'  # Background behind month labels
 COLOR_Y_AXIS = '#cccccc'            # Depth axis spine, ticks and labels
 COLOR_Y_GRID = '#333333'            # Depth axis grid lines
 # ENSO label colours, same red & blue as the temperature labels
@@ -106,7 +107,9 @@ LW_GRID = 0.5
 SNOWFALL_BAR_WIDTH = 0.75   # In days
 
 # STYLE: ALPHAS
-ALPHA_GRID = 0.1
+ALPHA_GRID = 0
+ALPHA_X_GRID = 0.1
+ALPHA_Y_GRID = 0.1
 ALPHA_JAN1_TICK = 0.3
 ALPHA_JAN1_TICK_AXIS = 0.6
 ALPHA_TEMP_REF_LINE = 0.25
@@ -579,7 +582,8 @@ def draw_snow_depth_and_snowfall(ax, fig, DPI, data, date_formats, markers):
             start_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][0], '%Y-%m-%d')
             end_date = datetime.strptime(data['milestones'][f'{depth}cm'][0][1], '%Y-%m-%d')
             
-            base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
+            # base_zorder = (8-i) * 100  # Higher depth blocks get lower base zorder
+            base_zorder = (len(depths) - i) * 5  # Higher depth blocks get lower base zorder
             
             # Draw borders and fills as before...
             trans = transforms.ScaledTranslation(0, 1/DPI, fig.dpi_scale_trans)
@@ -705,7 +709,7 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ax.set_ylim(layout['y_min'], RANGE_END)
 
     # Set up grid
-    ax.grid(True, linestyle='--', color=COLOR_GRID, alpha=ALPHA_GRID, linewidth=pxd(LW_GRID), zorder=1)
+    ax.grid(True, linestyle='--', color=COLOR_GRID, alpha=ALPHA_GRID, linewidth=pxd(LW_GRID), zorder=10)
     major_locator = mdates.MonthLocator()
     minor_locator = mdates.DayLocator()
     ax.xaxis.set_major_locator(major_locator)
@@ -1007,6 +1011,9 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ticks = ax.get_xticks()
     ax.set_xticks(ticks)
     ax.set_xticklabels([ax.xaxis.get_major_formatter().format_data(tick).lower() for tick in ticks])
+
+    # Disable x-axis grid lines because they would be rendered in the middle of the months.
+    # We instead extend the month ticks as vertical grid lines manually below.
     ax.xaxis.grid(False)
 
     # xaxis tick labels
@@ -1016,11 +1023,15 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
     ax.tick_params(axis='x', which='major', length=0, pad=pxd(10), labelcolor=COLOR_X_AXIS, labelsize='small')
     ax.tick_params(axis='x', which='minor', length=pxd(10), color=COLOR_X_AXIS)
+ 
+    # Extend the month ticks up as grid lines, from the seasons band to the top (same style as the Y grid)
+    ax.vlines(ax.xaxis.get_minorticklocs()[1:-1], season_top, RANGE_END, linestyle='--', color=COLOR_X_GRID,
+              alpha=ALPHA_X_GRID, linewidth=pxd(LW_GRID), zorder=1)
 
     # Add bbox styling to the tick labels
     for label in ax.get_xticklabels():
         bbox = dict(
-            facecolor=COLOR_TICK_LABEL_BG,
+            facecolor=COLOR_X_AXIS_TICK_LABEL_BG,
             edgecolor='none',       # removes the border
             alpha=1,                # adjust transparency as needed
             pad=pxd(4)              # adjust padding as needed
@@ -1054,12 +1065,14 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ax.spines['right'].set_color(COLOR_Y_AXIS)
     ax.yaxis.set_ticks_position('right')
     ax.yaxis.set_ticks(range(0, RANGE_END + 1, RANGE_STEP * 2))
+
     # Set Y axis grid lines color
-    ax.yaxis.grid(True, color=COLOR_Y_GRID, zorder=0)
+    ax.yaxis.grid(True, color=COLOR_Y_GRID, alpha=ALPHA_Y_GRID, zorder=0)
 
 
 
     # TITLE & METADATA ---------------------------------------------------------
+
     # Set up the title
     title = f"{season_names['win']} {winter_year}"
     title_text = ax.set_title(title, fontsize=pxd(16), fontweight='bold', loc='left', pad=pxd(27.5))
@@ -1068,25 +1081,13 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ax.annotate(metadata['location'], xy=(0, 1), xycoords=title_text,
                 xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14))
 
-    total_snow = int(data["snowfalls"]["total"]) if data["snowfalls"]["total"] is not None else 0
-
-    # # Add temperature metadata if available
-    # if 'daily_data' in data and not data['daily_data'].empty and 'temp_avg_7dcra' in data['daily_data'].columns:
-    #     temp_data = data['daily_data']['temp_avg_7dcra'].dropna()
-    #     if not temp_data.empty:
-    #         temp_min = temp_data.min()
-    #         temp_max = temp_data.max()
-    #         temp_avg = temp_data.mean()
-
-    #         metadata_text += f'\n{metadata.get("temp_avg", "Avg Temp")}: {temp_avg:.1f}°C'
-    #         metadata_text += f'\n{metadata.get("temp_min", "Min Temp")}: {temp_min:.1f}°C'
-    #         metadata_text += f'\n{metadata.get("temp_max", "Max Temp")}: {temp_max:.1f}°C'
-
     # ENSO phase (left) and total snowfall (right), on one line just above the chart
     ax.annotate(enso_label(data['enso'], t), xy=(0, 1), xycoords='axes fraction',
                 xytext=(0, pxd(8)), textcoords='offset points', va='bottom', fontsize=pxd(14),
                 color=ENSO_COLORS.get(data['enso']['type'], COLOR_ENSO_NEUTRAL))
+
     # Total snowfall: bold value right-aligned, with its label just to the left of it
+    total_snow = int(data["snowfalls"]["total"]) if data["snowfalls"]["total"] is not None else 0
     total_value = ax.annotate(f'{total_snow} cm', xy=(1, 1), xycoords='axes fraction',
                 xytext=(-pxd(6), pxd(8)), textcoords='offset points', ha='right', va='bottom',  # 1 em in from the right
                 fontsize=pxd(13), weight='bold', color=COLOR_SNOWFALL_TOTAL)
