@@ -47,9 +47,9 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 6 — Saving
 
-- [ ] Replace the three save blocks with one loop over a chart type table (C1).
-- [ ] Create output folders in one place only (C2).
-- [ ] Check, including that file names and printed messages are unchanged.
+- [x] Replace the three save blocks with one loop over a chart type table (C1).
+- [x] Create output folders in one place only (C2).
+- [x] Check, including that file names and printed messages are unchanged.
 
 ## Phase 7 — Final check
 

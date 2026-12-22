@@ -1,5 +1,6 @@
 import argparse
 from datetime import datetime, timedelta
+from functools import partial
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 from matplotlib import transforms
@@ -875,6 +876,15 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
 
 # ------------------------------------------------------------------------------
+# Chart types, also used as output folder names: drawing function, name printed when generated
+CHARTS = {
+    'full': (partial(plot_snow_chart, temps=True), 'snowdepth_snowfall_seasons_temps'),
+    'no_temps': (plot_snow_chart, 'snowdepth_snowfall_seasons'),
+    'seasons_only': (plot_seasons_only, 'seasons_only'),
+}
+
+
+# ------------------------------------------------------------------------------
 # Process All Winters
 def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=None):
     """
@@ -928,56 +938,22 @@ def process_all_winters(output_dir, db_path, specific_winters=None, viz_types=No
 
             print(f"\n{flag} — {lang_full}")
 
-            # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-            if 'full' in viz_types:
-                fig = plot_snow_chart(winter_year, data, lang, temps=True)
-                
+            for viz_type in viz_types:
+                plot, label = CHARTS[viz_type]
+                fig = plot(winter_year, data, lang)
+
                 # Compose filename
-                output_file = f"{output_dir}/{lang}/full/{winter_year}.png"
+                output_file = f"{output_dir}/{lang}/{viz_type}/{winter_year}.png"
                 os.makedirs(os.path.dirname(output_file), exist_ok=True)
-                
+
                 fig.savefig(output_file,
                     dpi=DPI,
                     bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
                     pad_inches=0)
 
                 plt.close(fig)
-                
-                print(f"✔︎ Generated snowdepth_snowfall_seasons_temps: {output_file}")
-            
-            # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-            if 'no_temps' in viz_types:
-                fig = plot_snow_chart(winter_year, data, lang)
-                
-                # Compose filename
-                output_file = f"{output_dir}/{lang}/no_temps/{winter_year}.png"
-                os.makedirs(os.path.dirname(output_file), exist_ok=True)
-                
-                fig.savefig(output_file,
-                    dpi=DPI,
-                    bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
-                    pad_inches=0)
 
-                plt.close(fig)
-                
-                print(f"✔︎ Generated snowdepth_snowfall_seasons: {output_file}")
-            
-            # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-            if 'seasons_only' in viz_types:
-                fig_seasons = plot_seasons_only(winter_year, data, lang)
-                
-                # Compose filename
-                output_file_seasons = f"{output_dir}/{lang}/seasons_only/{winter_year}.png"
-                os.makedirs(os.path.dirname(output_file_seasons), exist_ok=True)
-                
-                fig_seasons.savefig(output_file_seasons,
-                    dpi=DPI,
-                    bbox_inches=None,  # Do NOT use 'tight' - it can change dimensions
-                    pad_inches=0)
-                
-                plt.close(fig_seasons)
-                
-                print(f"✔︎ Generated seasons_only: {output_file_seasons}")
+                print(f"✔︎ Generated {label}: {output_file}")
 
 
 # ------------------------------------------------------------------------------
@@ -1061,19 +1037,9 @@ if __name__ == "__main__":
     LANGS = args.languages
     DEPTH_LINE = args.depth_line
     
-    # Create output directories if they don't exist
-    viz_types = []
-    if args.full:
-        viz_types.append('full')
-    if args.no_temps:
-        viz_types.append('no_temps')
-    if args.seasons_only:
-        viz_types.append('seasons_only')
-    
-    for lang in LANGS:
-        for viz_type in viz_types:
-            os.makedirs(f"{output_dir}/{lang}/{viz_type}", exist_ok=True)
-    
+    # Each chart type has a command-line option of the same name
+    viz_types = [viz_type for viz_type in CHARTS if getattr(args, viz_type)]
+
     # Process the winter data with specific options if not only generating videos
     if not args.only_video:
         process_all_winters(output_dir, db_path, args.winters, viz_types)
