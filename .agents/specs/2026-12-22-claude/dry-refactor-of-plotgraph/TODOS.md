@@ -38,12 +38,12 @@ Test winters: `1976-77` (oldest), `2004-05` (data gaps), `2023-24` (leap year), 
 
 ## Phase 5 — Snow chart
 
-- [ ] Replace the four snowfall marker blocks with one loop (B1).
-- [ ] Use `draw_date_label()` for the snow depth 0, max depth and off-chart labels (B2).
-- [ ] Loop over the three depth block borders (B3).
-- [ ] Loop over the temperature reference lines and segment lists (B4, B5).
-- [ ] Check.
-- [ ] Remove the repeated month tick calls (B6), then check again. Undo if anything differs.
+- [x] Replace the four snowfall marker blocks with one loop (B1).
+- [x] Use `draw_date_label()` for the snow depth 0, max depth and off-chart labels (B2).
+- [x] Loop over the three depth block borders (B3).
+- [x] Loop over the temperature reference lines and segment lists (B4, B5).
+- [x] Check.
+- [x] Remove the repeated month tick calls (B6), then check again. Undo if anything differs.
 
 ## Phase 6 — Saving
 

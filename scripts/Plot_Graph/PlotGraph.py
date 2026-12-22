@@ -504,12 +504,9 @@ def draw_snow_depth_and_snowfall(ax, fig, data, date_formats, markers):
                     linestyle=':', zorder=10000, clip_on=False)
 
             # Top of the label lines up with the tick
-            ax.text(label_x, tick_y, over_date.strftime(date_formats['m_d']),
-                    horizontalalignment='right', verticalalignment='top',
-                    color=COLOR_SNOWFALL_ACC_EXIT_LABEL, weight='bold', zorder=10000)
-            ax.text(label_x, tick_y - 20, f"{markers['acc_exit']} {RANGE_END} cm",
-                    horizontalalignment='right', verticalalignment='top',
-                    color=COLOR_SNOWFALL_ACC_EXIT_LABEL, size='small', zorder=10000)
+            draw_date_label(ax, (label_x, tick_y), (label_x, tick_y - 20),
+                            over_date.strftime(date_formats['m_d']), f"{markers['acc_exit']} {RANGE_END} cm",
+                            COLOR_SNOWFALL_ACC_EXIT_LABEL, 'right', 'top', zorder=10000)
 
         # Mark the season's max snowdepth (first day it was reached)
         snowdepth = daily_data['snowdepth']
@@ -524,45 +521,35 @@ def draw_snow_depth_and_snowfall(ax, fig, data, date_formats, markers):
             caption = markers['max_depth_so_far' if data['depths']['fin'] is None else 'max_depth']
             # Label laid out like the "fin" marker, left-aligned from the top of the tick:
             #   bold date, then "Max snow depth" with a bold value
-            ax.text(peak_date, tick_top + 26, peak_date.strftime(date_formats['m_d']),
-                    horizontalalignment='left', verticalalignment='bottom',
-                    color=COLOR_DEPTH_MAX_MARKER, weight='bold', zorder=4000)
-            caption_text = ax.text(peak_date, tick_top + 6, f"{caption} ",
-                    horizontalalignment='left', verticalalignment='bottom',
-                    color=COLOR_DEPTH_MAX_MARKER, size='small', zorder=4000)
+            caption_text = draw_date_label(ax, (peak_date, tick_top + 26), (peak_date, tick_top + 6),
+                                           peak_date.strftime(date_formats['m_d']), f"{caption} ",
+                                           COLOR_DEPTH_MAX_MARKER, 'left', 'bottom', zorder=4000)
             ax.annotate(f"{int(peak_depth)} cm", xy=(1, 0), xycoords=caption_text,
                     horizontalalignment='left', verticalalignment='bottom',
                     color=COLOR_DEPTH_MAX_MARKER, size='small', weight='bold', zorder=4000)
 
 
     depths = list(range(RANGE_END - RANGE_STEP, RANGE_START - RANGE_STEP, -RANGE_STEP))  # Generate depths in reverse order
-    colors = [COLOR_DEPTH_BLOCK] * len(depths)
-    
+
     # Draw snow depth blocks
-    for i, (depth, color) in enumerate(zip(depths, colors)):
+    for i, depth in enumerate(depths):
         if data['milestones'][f'{depth}cm'][0][0] is not None:
             start_date, end_date = map(parse_date, data['milestones'][f'{depth}cm'][0])
             
             base_zorder = (len(depths) - i) * 5  # Higher depth blocks get lower base zorder
             
-            # Draw borders and fills as before...
-            trans = transforms.ScaledTranslation(0, 1/DPI, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date, end_date], [depth, depth], color=COLOR_DEPTH_BLOCK_EDGE, 
-                   linewidth=pxd(LW_DEPTH_BLOCK_EDGE), zorder=base_zorder + 1, transform=line_trans)
+            # Draw top, left and right borders, each shifted 1px outwards
+            for xs, ys, dx, dy in [
+                ([start_date, end_date], [depth, depth], 0, 1),
+                ([start_date, start_date], [0, depth], -1, 0),
+                ([end_date, end_date], [0, depth], 1, 0),
+            ]:
+                shift = transforms.ScaledTranslation(dx/DPI, dy/DPI, fig.dpi_scale_trans)
+                ax.plot(xs, ys, color=COLOR_DEPTH_BLOCK_EDGE, linewidth=pxd(LW_DEPTH_BLOCK_EDGE),
+                        zorder=base_zorder + 1, transform=ax.transData + shift)
 
-            trans = transforms.ScaledTranslation(-1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([start_date, start_date], [0, depth], color=COLOR_DEPTH_BLOCK_EDGE, 
-                   linewidth=pxd(LW_DEPTH_BLOCK_EDGE), zorder=base_zorder + 1, transform=line_trans)
-
-            trans = transforms.ScaledTranslation(1/DPI, 0, fig.dpi_scale_trans)
-            line_trans = ax.transData + trans
-            ax.plot([end_date, end_date], [0, depth], color=COLOR_DEPTH_BLOCK_EDGE, 
-                   linewidth=pxd(LW_DEPTH_BLOCK_EDGE), zorder=base_zorder + 1, transform=line_trans)
-
-            ax.fill_between([start_date, end_date], [depth, depth], [0, 0], 
-                          color=color, alpha=1, zorder=base_zorder + 2)
+            ax.fill_between([start_date, end_date], [depth, depth], [0, 0],
+                          color=COLOR_DEPTH_BLOCK, alpha=1, zorder=base_zorder + 2)
 
             # Add start and end date labels for each block
             start_label = start_date.strftime(date_formats['m_d'])
@@ -622,10 +609,6 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
 
     # Set up grid
     ax.grid(True, linestyle='--', color=COLOR_GRID, alpha=ALPHA_GRID, linewidth=pxd(LW_GRID), zorder=10)
-    major_locator = mdates.MonthLocator()
-    minor_locator = mdates.DayLocator()
-    ax.xaxis.set_major_locator(major_locator)
-    ax.xaxis.set_minor_locator(minor_locator)
 
     draw_snow_depth_and_snowfall(ax, fig, data, date_formats, snowfall_markers)
 
@@ -688,19 +671,13 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                         below_segments.append((date1, date2, y1, y2))
 
             # Plot each segment with the appropriate color
-            for d1, d2, y1, y2 in above_segments:
-                ax.plot([d1, d2], [y1, y2], color=COLOR_TEMP_WARM, linewidth=pxd(LW_TEMP_LINE), alpha=1, zorder=20, solid_joinstyle='round')
+            for segments, color in [(above_segments, COLOR_TEMP_WARM), (below_segments, COLOR_TEMP_COLD)]:
+                for d1, d2, y1, y2 in segments:
+                    ax.plot([d1, d2], [y1, y2], color=color, linewidth=pxd(LW_TEMP_LINE), alpha=1, zorder=20, solid_joinstyle='round')
 
-            for d1, d2, y1, y2 in below_segments:
-                ax.plot([d1, d2], [y1, y2], color=COLOR_TEMP_COLD, linewidth=pxd(LW_TEMP_LINE), alpha=1, zorder=20, solid_joinstyle='round')
-
-            # Add 0°C reference line exactly in the middle of the season blocks
-            zero_y = temp_to_y(0)
-            ten_y = temp_to_y(10)
-            ten_m_y = temp_to_y(-10)
-            ax.axhline(y=zero_y, color=COLOR_TEMP_REF_LINE, linestyle='-', linewidth=pxd(LW_TEMP_REF_LINE), alpha=ALPHA_TEMP_REF_LINE, zorder=19)
-            ax.axhline(y=ten_y, color=COLOR_TEMP_REF_LINE, linestyle='-', linewidth=pxd(LW_TEMP_REF_LINE), alpha=ALPHA_TEMP_REF_LINE, zorder=19)
-            ax.axhline(y=ten_m_y, color=COLOR_TEMP_REF_LINE, linestyle='-', linewidth=pxd(LW_TEMP_REF_LINE), alpha=ALPHA_TEMP_REF_LINE, zorder=19)
+            # Add reference lines, with 0°C exactly in the middle of the season blocks
+            for temp in (-10, 0, 10):
+                ax.axhline(y=temp_to_y(temp), color=COLOR_TEMP_REF_LINE, linestyle='-', linewidth=pxd(LW_TEMP_REF_LINE), alpha=ALPHA_TEMP_REF_LINE, zorder=19)
 
             # Create a separate coordinate system just for temperature
             ax_temp = plt.axes([0.1, 0, 0.8, 1], frameon=False)
@@ -773,63 +750,23 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     label_offset = -10      # Additional offset for labels
     label_exp_offset = -20  # Additional offset for expanded labels
 
-    if snowfalls['fst'] is not None:
-        first_snow = parse_date(snowfalls['fst'])
-        ax.plot([first_snow, first_snow], [markers_y_top, markers_y_bot],
-                color=COLOR_SNOWFALL_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
+    for key, color, y_bot, ha in [
+        ('fst', COLOR_SNOWFALL_MARKER, markers_y_bot, 'right'),
+        ('fst_subs', COLOR_SNOWFALL_SUBS_MARKER, markers_subs_y_bot, 'right'),
+        ('lst_subs', COLOR_SNOWFALL_SUBS_MARKER, markers_subs_y_bot, 'left'),
+        ('lst', COLOR_SNOWFALL_MARKER, markers_y_bot, 'left'),
+    ]:
+        if snowfalls[key] is None:
+            continue
+        date = parse_date(snowfalls[key])
+        if key == 'lst_subs' and is_after_month_day(date, 5, 17):
+            ha = 'right'
+        ax.plot([date, date], [markers_y_top, y_bot], color=color, linewidth=pxd(LW_MARKER), zorder=-300,
                 solid_capstyle='butt')
-        ax.text(first_snow, markers_y_bot + label_offset,
-                first_snow.strftime(date_formats['m_d']),
-                horizontalalignment='right', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_MARKER, weight='bold')
-        ax.text(first_snow, markers_y_bot + label_offset + label_exp_offset,
-                snowfall_markers['fst'],
-                horizontalalignment='right', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_MARKER, size='small')
-
-    if snowfalls['fst_subs'] is not None:
-        first_subs = parse_date(snowfalls['fst_subs'])
-        ax.plot([first_subs, first_subs], [markers_y_top, markers_subs_y_bot],
-                color=COLOR_SNOWFALL_SUBS_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
-                solid_capstyle='butt')
-        ax.text(first_subs, markers_subs_y_bot + label_offset,
-                first_subs.strftime(date_formats['m_d']),
-                horizontalalignment='right', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_SUBS_MARKER, weight='bold')
-        ax.text(first_subs, markers_subs_y_bot + label_offset + label_exp_offset,
-                snowfall_markers['fst_subs'],
-                horizontalalignment='right', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_SUBS_MARKER, size='small')
-
-    if snowfalls['lst_subs'] is not None:
-        last_subs = parse_date(snowfalls['lst_subs'])
-        ax.plot([last_subs, last_subs], [markers_y_top, markers_subs_y_bot],
-                color=COLOR_SNOWFALL_SUBS_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
-                solid_capstyle='butt')
-        ax.text(last_subs, markers_subs_y_bot + label_offset,
-                last_subs.strftime(date_formats['m_d']),
-                horizontalalignment='right' if is_after_month_day(last_subs,5,17) else 'left',
-                verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_SUBS_MARKER, weight='bold')
-        ax.text(last_subs, markers_subs_y_bot + label_offset + label_exp_offset,
-                snowfall_markers['lst_subs'],
-                horizontalalignment='right' if is_after_month_day(last_subs,5,17) else 'left',
-                verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_SUBS_MARKER, size='small')
-
-    if snowfalls['lst'] is not None:
-        last_snow = parse_date(snowfalls['lst'])
-        ax.plot([last_snow, last_snow], [markers_y_top, markers_y_bot],
-                color=COLOR_SNOWFALL_MARKER, linewidth=pxd(LW_MARKER), zorder=-300,
-                solid_capstyle='butt')
-        ax.text(last_snow, markers_y_bot + label_offset,
-                last_snow.strftime(date_formats['m_d']),
-                horizontalalignment='left', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_MARKER, weight='bold')
-        ax.text(last_snow, markers_y_bot + label_offset + label_exp_offset,
-                snowfall_markers['lst'],
-                horizontalalignment='left', verticalalignment='top', zorder=-300,
-                color=COLOR_SNOWFALL_MARKER, size='small')
+        label_y = y_bot + label_offset
+        draw_date_label(ax, (date, label_y), (date, label_y + label_exp_offset),
+                        date.strftime(date_formats['m_d']), snowfall_markers[key],
+                        color, ha, 'top', zorder=-300)
 
 
     # Snowdepth Fin ------------------------------------------------------------
@@ -845,14 +782,10 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
                 linestyle=':', solid_capstyle='butt')
 
         # Add label
-        ax.text(final_snow + timedelta(days=2), fin_markers_y_top - 14,
-                final_snow.strftime(date_formats['m_d']),
-                horizontalalignment='left', verticalalignment='bottom',
-                color=COLOR_DEPTH_FIN_MARKER, weight='bold')
-        ax.text(final_snow + timedelta(days=2), fin_markers_y_top - 34,
-                snowfall_markers['fin'],
-                horizontalalignment='left', verticalalignment='bottom',
-                color=COLOR_DEPTH_FIN_MARKER, size='small')
+        label_x = final_snow + timedelta(days=2)
+        draw_date_label(ax, (label_x, fin_markers_y_top - 14), (label_x, fin_markers_y_top - 34),
+                        final_snow.strftime(date_formats['m_d']), snowfall_markers['fin'],
+                        COLOR_DEPTH_FIN_MARKER, 'left', 'bottom')
 
 
     # X Axis Spine & Ticks -----------------------------------------------------
@@ -860,9 +793,10 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     ax.spines['bottom'].set_position(layout['x_spine'])
     ax.spines['bottom'].set_zorder(1000)  # Move to front
 
-    # For the x-axis ticks
+    # Major ticks carry the month labels, centered on the month; minor ticks mark the start of each month
     ax.xaxis.set_major_formatter(mdates.DateFormatter(date_formats['m']))
     ax.xaxis.set_major_locator(mdates.MonthLocator(bymonthday=15))
+    ax.xaxis.set_minor_locator(mdates.MonthLocator())
     # Get the labels and convert to lowercase
     ticks = ax.get_xticks()
     ax.set_xticks(ticks)
@@ -871,11 +805,6 @@ def plot_snow_chart(winter_year, data, lang='en', temps=False):
     # Disable x-axis grid lines because they would be rendered in the middle of the months.
     # We instead extend the month ticks as vertical grid lines manually below.
     ax.xaxis.grid(False)
-
-    # xaxis tick labels
-    # centered on the month
-    ax.xaxis.set_major_locator(mdates.MonthLocator(bymonthday=15))
-    ax.xaxis.set_minor_locator(mdates.MonthLocator())
 
     ax.tick_params(axis='x', which='major', length=0, pad=pxd(10), labelcolor=COLOR_X_AXIS, labelsize='small')
     ax.tick_params(axis='x', which='minor', length=pxd(10), color=COLOR_X_AXIS)
